@@ -85,7 +85,7 @@ export function ProjectViewer({ projects }: { projects: Span[] }) {
                 />
                 <span className="flex items-baseline justify-between gap-4">
                   <span
-                    className={`font-display text-xl uppercase leading-none transition-colors lg:text-2xl ${
+                    className={`text-base font-semibold leading-tight transition-colors lg:text-lg ${
                       selected ? "text-ink" : "text-mute group-hover:text-ink"
                     }`}
                   >

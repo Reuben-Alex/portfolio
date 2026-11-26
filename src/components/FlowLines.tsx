@@ -32,7 +32,7 @@ export function FlowLines({ className }: { className?: string }) {
 
     const draw = (time: number) => {
       ctx.clearRect(0, 0, width, height);
-      const lines = Math.max(8, Math.round(height / (9 * dpr)));
+      const lines = Math.max(8, Math.round(height / (14 * dpr)));
       const reach = 220 * dpr;
       ctx.strokeStyle = "#eceef1";
       ctx.lineWidth = dpr;
@@ -53,7 +53,7 @@ export function FlowLines({ className }: { className?: string }) {
           if (x === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
-        ctx.globalAlpha = 0.05 + 0.2 * Math.abs(Math.sin(i * 0.37 + time * 0.0003));
+        ctx.globalAlpha = 0.04 + 0.14 * Math.abs(Math.sin(i * 0.37 + time * 0.0003));
         ctx.stroke();
       }
     };

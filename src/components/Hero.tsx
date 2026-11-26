@@ -1,89 +1,59 @@
 import { FlowLines } from "@/components/FlowLines";
 import type { profile as Profile } from "@/data/trace";
 
-interface Props {
-  profile: typeof Profile;
-  spanCount: number;
-  duration: string;
-  firstYear: number;
-  lastYear: number;
-}
-
 const NAV = [
+  ["About", "#about"],
   ["Projects", "#projects"],
   ["Experience", "#experience"],
-  ["Results", "#results"],
+  ["Certifications", "#certifications"],
   ["Stack", "#stack"],
-  ["Contact", "#contact"],
 ] as const;
 
-/** The opening screen: the name at full width over the trace drawn as quiet flowing lines. */
-export function Hero({ profile, spanCount, duration, firstYear, lastYear }: Props) {
+const quiet = "text-mute transition-colors hover:text-ink";
+
+/** The first screen: name, role, one line, and the way in. Nothing else competes with it. */
+export function Hero({ profile }: { profile: typeof Profile }) {
+  const [title] = profile.role.split(" at ");
   return (
-    <header className="flex min-h-[86svh] flex-col">
-      <div className="label flex items-center justify-between gap-4 border-b border-line px-4 py-3 text-mute sm:px-6">
-        <span className="flex min-w-0 items-center gap-2">
-          <span className="h-2 w-2 shrink-0 rounded-full bg-signal" aria-hidden />
-          <span className="truncate">trace / reuben-alex / career</span>
-          <span className="hidden sm:inline">— status ok</span>
-        </span>
-        <nav aria-label="Sections" className="flex gap-4 sm:gap-6">
+    <header className="relative flex min-h-[100svh] flex-col overflow-hidden">
+      {/* The trace as faint lines behind everything, clearest at the edges. */}
+      <FlowLines className="absolute inset-0 h-full w-full" />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_60%_55%_at_50%_50%,var(--color-bg)_30%,transparent_100%)]"
+      />
+
+      <div className="label relative mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-5 py-6">
+        <div className="flex gap-5">
+          <a href={profile.github} target="_blank" rel="noopener noreferrer" className={quiet}>
+            GitHub
+          </a>
+          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className={quiet}>
+            LinkedIn
+          </a>
+          <a href={profile.devpost} target="_blank" rel="noopener noreferrer" className={quiet}>
+            Devpost
+          </a>
+        </div>
+        <a href={`mailto:${profile.email}`} className={quiet}>
+          Get in touch
+        </a>
+      </div>
+
+      <div className="relative flex flex-1 flex-col items-center justify-center px-5 pb-24 text-center">
+        <p className="text-xs uppercase tracking-[0.45em] text-mute">{title}</p>
+        <h1 className="mt-5 text-[clamp(2.75rem,6.5vw,5rem)] font-semibold leading-none tracking-tight">
+          {profile.name}
+        </h1>
+        <p className="mt-5 max-w-xl text-lg text-mute">{profile.tagline}</p>
+        <nav aria-label="Sections" className="label mt-9 flex flex-wrap justify-center gap-x-7 gap-y-3">
           {NAV.map(([name, href]) => (
-            <a key={href} href={href} className="hidden transition-colors hover:text-ink sm:inline">
+            <a key={href} href={href} className={quiet}>
               {name}
             </a>
           ))}
-          <a href={`mailto:${profile.email}`} className="transition-colors hover:text-ink sm:hidden">
-            Email ↗
-          </a>
         </nav>
       </div>
-
-      <div className="relative min-h-[18svh] flex-1">
-        <FlowLines className="absolute inset-0 h-full w-full" />
-      </div>
-
-      <div className="label flex justify-between gap-4 border-y border-line px-4 py-1.5 text-mute sm:px-6">
-        <span>{spanCount} spans recorded</span>
-        <span className="hidden sm:inline">
-          {firstYear} ——————— {lastYear}
-        </span>
-        <span>{duration}</span>
-      </div>
-
-      <h1 className="hero-name" aria-label={profile.name}>
-        {profile.name.split(" ").map((word, w) => (
-          <span key={word} aria-hidden className={w > 0 ? "sm:ml-[0.22em]" : undefined}>
-            {word}
-          </span>
-        ))}
-      </h1>
-
-      <div className="grid gap-4 border-t border-line px-4 pb-6 pt-4 sm:grid-cols-[1fr_auto_1fr] sm:items-end sm:px-6">
-        <p className="max-w-[22ch] text-xl font-medium leading-[1.12] sm:text-[clamp(1.2rem,1.8vw,1.8rem)]">
-          {profile.tagline}
-        </p>
-        <a href="#projects" className="label hidden text-mute transition-colors hover:text-ink sm:block">
-          ↓ see the projects
-        </a>
-        <p className="text-xl font-medium leading-[1.12] text-mute sm:max-w-[22ch] sm:justify-self-end sm:text-right sm:text-[clamp(1.2rem,1.8vw,1.8rem)]">
-          {profile.role}. {profile.location}.
-        </p>
-      </div>
     </header>
-  );
-}
-
-/** The headline results, stated once and left still. */
-export function Metrics({ items }: { items: { value: string; label: string }[] }) {
-  return (
-    <dl className="grid grid-cols-2 gap-px border-y border-line bg-line lg:grid-cols-4">
-      {items.map((item) => (
-        <div key={item.label} className="bg-bg px-4 py-6 sm:px-6">
-          <dt className="font-display text-[clamp(2rem,4.2vw,4.2rem)] leading-none">{item.value}</dt>
-          <dd className="mt-2 max-w-[28ch] text-sm text-mute sm:text-base">{item.label}</dd>
-        </div>
-      ))}
-    </dl>
   );
 }

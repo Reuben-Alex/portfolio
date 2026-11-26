@@ -25,7 +25,6 @@ export interface Span {
   links?: Link[];
   pipeline?: string[];
   status?: string;
-  caveat?: string;
   /** A YouTube video shown in the span's detail. */
   video?: { id: string; title: string };
   /** A screenshot of the work. Projects only: client work has nothing that can be shown. */
@@ -37,15 +36,6 @@ export interface Eval {
   name: string;
   issuer: string;
   href?: string;
-}
-
-export interface Result {
-  spanId: string;
-  name: string;
-  claim: string;
-  /** pass: held up. mixed: partly. miss: did not, and says so. */
-  verdict: "pass" | "mixed" | "miss";
-  label: string;
 }
 
 const GH = "https://github.com/Reuben-Alex";
@@ -205,11 +195,9 @@ export const career: Span = {
           end: "2026-10-23",
           description:
             "An agent that compiles a contract into a local sandbox, writes an exploit from scratch, runs it, and feeds the real revert reason into the next attempt. It reports a bug only once the exploit has worked, then patches the contract and replays the same exploit to confirm the fix holds. Everything runs on toy contracts in an isolated local chain. Built for the Nebius x NVIDIA Global AI Hackathon.",
-          metric: "5 of 13 targets exploited by the agent",
+          metric: "5 of 13 targets exploited by the agent, 13 of 13 safe controls clean",
           stack: ["NVIDIA Nemotron", "Nebius Token Factory", "Tavily", "Anvil", "Solidity", "Python"],
           pipeline: ["find", "prove", "fix", "verify"],
-          caveat:
-            "The misses are published: two wins needed a hand-written fallback and six targets had no working exploit in the benchmark pass. All 13 control contracts correctly came back clean.",
           video: { id: "LTIwdPee_do", title: "Re-entry hackathon video" },
           image: {
             srcs: [`${DEVPOST_IMG}/005/719/423/datas/original.png`],
@@ -233,8 +221,6 @@ export const career: Span = {
           metric: "14 of 24 scars rose in spring 2024, against a chance bar of 36.9%",
           stack: ["NASA FIRMS", "VIIRS", "NBAC", "React", "TypeScript", "Python", "Kiro"],
           status: "Kiroween 2026 entry",
-          caveat:
-            "Each spring is tested against a chance baseline. 2025 cleared it by a thin margin that depends on how cloud is handled, and spring 2026 showed nothing. The app says so.",
           image: {
             srcs: [`${RAW}/Revenant/main/docs/img/rising.jpg`],
             alt: "The graveyard at night: grave G-10 rises 16 days after its snow left",
@@ -250,12 +236,10 @@ export const career: Span = {
           end: "2026-11-20",
           description:
             "A Claude Code plugin. It makes a coding agent direct a product film shot by shot on HyperFrames, then puts the film in front of three judges who have never seen the code, the conversation or each other. Any shot two of them reject goes back to be fixed, and the tool checks that the delivered file is the one the panel saw.",
-          metric: "1 win, 1 loss after two of five planned trials",
+          metric: "Three blind judges review every film",
           stack: ["Claude Code plugin", "HyperFrames", "LLM-as-judge", "Node 22", "Zero dependencies"],
           pipeline: ["brief", "shot list", "build", "blind panel", "deliver"],
           status: "early",
-          caveat:
-            "Does it work? Not yet, on the evidence so far. The two blind comparisons split, the win does not count as transfer, and no judge has yet said a film reaches the bar.",
           image: {
             srcs: [`${RAW}/tough-crowd/main/docs/assets/demo.gif`],
             alt: "A 15-second product film directed by a coding agent",
@@ -289,52 +273,6 @@ export const career: Span = {
   ],
 };
 
-/** Outcomes as the projects themselves report them, misses included. */
-export const results: Result[] = [
-  {
-    spanId: "clintrace",
-    name: "ClinTrace",
-    claim: "3rd of 245 final-round submissions, Arize track, Google Cloud Rapid Agent Hackathon",
-    verdict: "pass",
-    label: "placed",
-  },
-  {
-    spanId: "adk_upgrade_check",
-    name: "adk-upgrade-check",
-    claim: "All 6 error-level rules reproduced on the google-adk releases either side of the change",
-    verdict: "pass",
-    label: "verified",
-  },
-  {
-    spanId: "revenant",
-    name: "Revenant, spring 2024",
-    claim: "14 of 24 burn scars rose (58%), against a chance bar of 36.9%",
-    verdict: "pass",
-    label: "beat chance",
-  },
-  {
-    spanId: "re_entry",
-    name: "Re-entry",
-    claim: "5 of 13 targets exploited by the agent, 13 of 13 safe controls clean",
-    verdict: "mixed",
-    label: "partial",
-  },
-  {
-    spanId: "revenant",
-    name: "Revenant, spring 2026",
-    claim: "2 of 24 scars rose (8%), under the 16.9% bar. \"I do not cry wolf.\"",
-    verdict: "miss",
-    label: "quiet year",
-  },
-  {
-    spanId: "tough_crowd",
-    name: "Tough Crowd",
-    claim: "1 blind comparison won and 1 lost, after two of five planned trials",
-    verdict: "miss",
-    label: "not yet",
-  },
-];
-
 const CREDLY = "https://www.credly.com/badges";
 export const evals: Eval[] = [
   { name: "Professional Machine Learning Engineer", issuer: "Google Cloud", href: `${CREDLY}/50b48f39-d11d-4cdf-a907-ebb38c4df6eb` },
@@ -349,10 +287,10 @@ export const evals: Eval[] = [
 
 /** What the work above is built with, grouped the way a trace groups attributes. */
 export const stack: { name: string; items: string[] }[] = [
-  { name: "agents", items: ["Google ADK", "Vertex AI Agent Engine", "Gemini Enterprise", "LangChain", "MCP", "Claude Code plugins"] },
-  { name: "genai", items: ["Gemini", "RAG", "NL-to-SQL", "OCR", "Dialogflow CX", "NVIDIA Nemotron"] },
-  { name: "evals_and_tracing", items: ["Arize Phoenix", "OpenTelemetry", "LLM-as-judge", "Blind panels", "Chance baselines", "Static analysis"] },
-  { name: "vision_and_data", items: ["SAM2", "BigQuery", "SQL", "NASA FIRMS", "VIIRS"] },
-  { name: "cloud", items: ["Vertex AI", "Cloud Run", "GitHub Actions", "Genesys"] },
-  { name: "languages", items: ["Python", "TypeScript", "SQL", "Solidity"] },
+  { name: "Agents", items: ["Google ADK", "Vertex AI Agent Engine", "Gemini Enterprise", "LangChain", "MCP", "Claude Code plugins"] },
+  { name: "Generative AI", items: ["Gemini", "RAG", "NL-to-SQL", "OCR", "Dialogflow CX", "NVIDIA Nemotron"] },
+  { name: "Evals and tracing", items: ["Arize Phoenix", "OpenTelemetry", "LLM-as-judge", "Blind panels", "Chance baselines", "Static analysis"] },
+  { name: "Vision and data", items: ["SAM2", "BigQuery", "SQL", "NASA FIRMS", "VIIRS"] },
+  { name: "Cloud", items: ["Vertex AI", "Cloud Run", "GitHub Actions", "Genesys"] },
+  { name: "Languages", items: ["Python", "TypeScript", "SQL", "Solidity"] },
 ];

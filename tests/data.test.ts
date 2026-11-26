@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { career, evals, profile, results, stack, type Span } from "@/data/trace";
+import * as data from "@/data/trace";
+import { career, evals, profile, stack, type Span } from "@/data/trace";
 
 function walk(span: Span): Span[] {
   return [span, ...(span.children ?? []).flatMap(walk)];
@@ -40,7 +41,7 @@ describe("trace data", () => {
       "Tough Crowd",
       "adk-upgrade-check",
     ]);
-    const text = JSON.stringify({ career, results, stack, profile }).toLowerCase();
+    const text = JSON.stringify({ career, stack, profile }).toLowerCase();
     for (const dropped of ["keyring", "trellis", "tft", "notebook"]) expect(text).not.toContain(dropped);
   });
 
@@ -90,16 +91,22 @@ describe("trace data", () => {
     expect(all.filter((s) => s.video)).toHaveLength(2);
   });
 
-  it("publishes the misses alongside the wins, for featured projects only", () => {
-    expect(results.some((r) => r.verdict === "miss")).toBe(true);
-    expect(results.some((r) => r.verdict === "pass")).toBe(true);
-    for (const r of results) expect(byId(r.spanId)?.kind, r.spanId).toBe("project");
+  it("links each proof to a featured project", () => {
     for (const p of profile.proofs) expect(byId(p.spanId)?.kind, p.spanId).toBe("project");
+  });
+
+  it("leaves caveats and misses to the READMEs", () => {
+    expect("results" in data).toBe(false);
+    for (const s of all) expect("caveat" in s, s.id).toBe(false);
+    const text = JSON.stringify(career).toLowerCase();
+    for (const word of ["caveat", "misses", "not yet", "1 loss", "did not beat"]) {
+      expect(text).not.toContain(word);
+    }
   });
 
   it("has contact details and nothing excluded", () => {
     expect(profile.email).toBe("reubenalexa@gmail.com");
-    const text = JSON.stringify({ career, evals, profile, stack, results }).toLowerCase();
+    const text = JSON.stringify({ career, evals, profile, stack }).toLowerCase();
     expect(text).not.toContain("résumé");
     expect(text).not.toContain("resume");
     expect(text).not.toContain("university");

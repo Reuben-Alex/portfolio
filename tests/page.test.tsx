@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import Home from "@/app/page";
-import { career, evals, profile, results, stack } from "@/data/trace";
+import { career, evals, profile, stack } from "@/data/trace";
 import { siteMetadata } from "@/lib/site";
 import { dateRange, flatten } from "@/lib/trace";
 
@@ -13,11 +13,25 @@ const text = (doc.textContent ?? "").replace(/\s+/g, " ");
 const spans = flatten(career).map((f) => f.span);
 
 describe("server-rendered page", () => {
-  it("opens with who he is and what he does", () => {
-    expect(doc.querySelector("h1")).toHaveTextContent(/reuben\s*alex/i);
-    expect(text).toContain(profile.tagline);
-    expect(text).toContain(profile.role);
-    for (const p of profile.proofs) expect(text).toContain(p.text);
+  it("opens with a clean first screen: name, role, one line and the way in", () => {
+    const hero = doc.querySelector("header")!;
+    expect(hero.querySelector("h1")).toHaveTextContent(profile.name);
+    expect(hero.textContent).toContain(profile.tagline);
+    expect(hero.textContent).toContain("Associate AI/ML Engineer");
+    const links = [...hero.querySelectorAll("nav a")].map((a) => a.getAttribute("href"));
+    for (const href of ["#about", "#projects", "#experience", "#certifications", "#stack"]) {
+      expect(links).toContain(href);
+    }
+    // No figures, pictures or long copy compete with the name.
+    expect(hero.textContent).not.toMatch(/\d+%|\$\d/);
+    expect(hero.querySelectorAll("img, dl")).toHaveLength(0);
+  });
+
+  it("tells the rest in the about section", () => {
+    const about = doc.querySelector("#about")!;
+    expect(about.textContent).toContain("66degrees");
+    for (const p of profile.proofs) expect(about.textContent).toContain(p.text);
+    for (const m of profile.metrics) expect(about.textContent).toContain(m.value);
   });
 
   it("contains every span's result and description", () => {
@@ -36,8 +50,7 @@ describe("server-rendered page", () => {
     expect(experience.querySelectorAll("img, iframe, video, button")).toHaveLength(0);
   });
 
-  it("contains the results, the certifications and the stack", () => {
-    for (const r of results) expect(text).toContain(r.claim);
+  it("contains the certifications and the stack", () => {
     for (const e of evals) expect(text).toContain(e.name);
     for (const g of stack) for (const item of g.items) expect(text).toContain(item);
   });
@@ -60,6 +73,8 @@ describe("server-rendered page", () => {
     expect(text.toLowerCase()).not.toContain("résumé");
     expect(text.toLowerCase()).not.toContain("keyring");
     expect(text.toLowerCase()).not.toContain("trellis");
+    expect(text.toLowerCase()).not.toContain("caveat");
+    expect(text.toLowerCase()).not.toContain("misses included");
   });
 });
 

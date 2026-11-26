@@ -15,7 +15,6 @@
 }
 
 @theme inline {
-  --font-display: var(--font-anton), Impact, sans-serif;
   --font-sans: var(--font-inter-tight), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 }
@@ -48,32 +47,6 @@ body {
 :focus-visible {
   outline: 2px solid var(--color-signal);
   outline-offset: 2px;
-}
-
-/* ---------- Hero ---------- */
-
-.hero-name {
-  font-family: var(--font-display);
-  font-size: clamp(4.2rem, 19.4vw, 30rem);
-  line-height: 0.84;
-  text-transform: uppercase;
-  text-align: center;
-  white-space: nowrap;
-  padding: 0.07em 0 0.02em;
-}
-.hero-name > span {
-  display: inline-block;
-}
-@media (max-width: 640px) {
-  .hero-name {
-    white-space: normal;
-    font-size: 31vw;
-    line-height: 0.82;
-  }
-  .hero-name > span {
-    display: block;
-    white-space: nowrap;
-  }
 }
 
 /* ---------- Detail ---------- */

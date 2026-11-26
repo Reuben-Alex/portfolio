@@ -20,8 +20,7 @@ export function SpanDetail({ span }: { span: Span }) {
         <span>{KIND_LABEL[span.kind]}</span>
         <span>{dateRange(span)}</span>
         {span.status && <span className="rounded border border-signal px-1.5 text-signal">{span.status}</span>}
-        <span className="ml-auto hidden sm:inline">status ok</span>
-      </p>
+              </p>
 
       <div className="mt-5 grid gap-x-8 gap-y-6 xl:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
         <div>
@@ -71,8 +70,8 @@ export function SpanDetail({ span }: { span: Span }) {
         </div>
 
         <div className="min-w-0">
-          <h3 className="font-display text-4xl uppercase leading-none sm:text-5xl">{span.title}</h3>
-          <p className="mt-3 text-lg font-medium leading-snug">{span.summary}</p>
+          <h3 className="text-3xl font-semibold leading-tight tracking-tight">{span.title}</h3>
+          <p className="mt-2 text-lg leading-snug text-mute">{span.summary}</p>
 
           {span.metric && (
             <p className="mt-5 border-l-2 border-signal pl-3 font-mono text-sm leading-snug text-signal">
@@ -81,12 +80,6 @@ export function SpanDetail({ span }: { span: Span }) {
           )}
 
           <p className="mt-5 leading-relaxed text-ink/80">{span.description}</p>
-
-          {span.caveat && (
-            <p className="mt-5 rounded-lg border border-line bg-bg p-3 text-sm leading-relaxed text-mute">
-              <span className="text-ink">Caveat:</span> {span.caveat}
-            </p>
-          )}
 
           {span.stack && (
             <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Stack">
