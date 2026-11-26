@@ -3,11 +3,8 @@ import { career, type Span } from "@/data/trace";
 import {
   MIN_BAR_PCT,
   axisRange,
-  axisYears,
   barFor,
-  countSpans,
   flatten,
-  formatDuration,
   formatMonth,
 } from "@/lib/trace";
 
@@ -41,22 +38,6 @@ describe("flatten and count", () => {
       ["proj", 1, "root"],
     ]);
   });
-
-  it("counts every node of the real tree", () => {
-    expect(countSpans(career)).toBe(15);
-  });
-});
-
-describe("formatDuration", () => {
-  it("formats years and months", () => {
-    expect(formatDuration(d("2023-01-01"), d("2026-11-16"))).toBe("3y 10m");
-  });
-  it("omits zero years", () => {
-    expect(formatDuration(d("2025-01-01"), d("2025-11-01"))).toBe("10m");
-  });
-  it("omits zero months", () => {
-    expect(formatDuration(d("2023-01-01"), d("2025-01-01"))).toBe("2y");
-  });
 });
 
 describe("axis", () => {
@@ -64,7 +45,6 @@ describe("axis", () => {
     const range = axisRange(career, now);
     expect(range.start.toISOString().slice(0, 10)).toBe("2023-01-01");
     expect(range.end.toISOString().slice(0, 10)).toBe("2026-12-01");
-    expect(axisYears(range)).toEqual([2023, 2024, 2025, 2026]);
   });
 });
 
@@ -102,7 +82,6 @@ describe("barFor", () => {
     const bar = barFor(role, laterRange, later)!;
     expect(bar.leftPct + bar.widthPct).toBeGreaterThan(97);
     expect(bar.leftPct + bar.widthPct).toBeLessThanOrEqual(100);
-    expect(axisYears(laterRange).at(-1)).toBe(2027);
   });
 });
 

@@ -1,4 +1,3 @@
-import { AccentPicker } from "@/components/AccentPicker";
 import { Hero } from "@/components/Hero";
 import { About, Certifications, Contact, Experience, Projects, Stack } from "@/components/Sections";
 import { career, evals, profile, stack } from "@/data/trace";
@@ -21,7 +20,6 @@ export default function Home() {
       <Certifications evals={evals} />
       <Stack stack={stack} />
       <Contact profile={profile} />
-      {process.env.NEXT_PUBLIC_PREVIEW === "1" && <AccentPicker />}
     </main>
   );
 }

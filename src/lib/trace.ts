@@ -38,19 +38,6 @@ export function flatten(root: Span, depth = 0, parent: Span | null = null): Flat
   ];
 }
 
-export function countSpans(root: Span): number {
-  return flatten(root).length;
-}
-
-export function formatDuration(start: Date, end: Date): string {
-  let months =
-    (end.getUTCFullYear() - start.getUTCFullYear()) * 12 + (end.getUTCMonth() - start.getUTCMonth());
-  if (end.getUTCDate() < start.getUTCDate()) months -= 1;
-  const years = Math.floor(months / 12);
-  const rest = months % 12;
-  return [years ? `${years}y` : "", rest ? `${rest}m` : ""].filter(Boolean).join(" ") || "0m";
-}
-
 export function earliestStart(root: Span): Date {
   const starts = flatten(root)
     .filter((f) => f.span.start)
@@ -63,13 +50,6 @@ export function axisRange(root: Span, now: Date): Range {
     start: new Date(Date.UTC(earliestStart(root).getUTCFullYear(), 0, 1)),
     end: new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1)),
   };
-}
-
-export function axisYears(range: Range): number[] {
-  const years: number[] = [];
-  const last = new Date(range.end.getTime() - 1).getUTCFullYear();
-  for (let y = range.start.getUTCFullYear(); y <= last; y++) years.push(y);
-  return years;
 }
 
 /** Position of a moment on the axis, as a percentage from the left. */

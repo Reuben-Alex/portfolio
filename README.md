@@ -1,9 +1,9 @@
 # Portfolio
 
-Reuben Alex's portfolio: a career shown as an agent trace. Each role, client engagement and
-side project is a span on a timeline; select one to inspect it.
+Reuben Alex's portfolio site: who he is, five side projects with their demos, work experience,
+certifications and stack. Live at https://reubenalex.vercel.app.
 
-Built with Next.js, TypeScript, Tailwind CSS and Motion. Statically rendered.
+Built with Next.js, TypeScript and Tailwind CSS. Statically rendered.
 
 ## Editing content
 
