@@ -32,9 +32,9 @@ export function FlowLines({ className }: { className?: string }) {
 
     const draw = (time: number) => {
       ctx.clearRect(0, 0, width, height);
-      const lines = Math.max(8, Math.round(height / (7 * dpr)));
+      const lines = Math.max(8, Math.round(height / (9 * dpr)));
       const reach = 220 * dpr;
-      ctx.strokeStyle = "#140700";
+      ctx.strokeStyle = "#eceef1";
       ctx.lineWidth = dpr;
       for (let i = 0; i < lines; i++) {
         const base = ((i + 0.5) * height) / lines;
@@ -44,16 +44,16 @@ export function FlowLines({ className }: { className?: string }) {
           const u = x / width;
           let y =
             base +
-            Math.sin(u * 5 + v * 9 + time * 0.0006) * Math.cos(u * 2.3 - time * 0.0004 + v * 4) * 46 * dpr +
-            Math.sin(u * 13 + v * 22 - time * 0.0008) * 9 * dpr;
+            Math.sin(u * 5 + v * 9 + time * 0.0003) * Math.cos(u * 2.3 - time * 0.0002 + v * 4) * 46 * dpr +
+            Math.sin(u * 13 + v * 22 - time * 0.0004) * 9 * dpr;
           const dx = x - pointerX;
           const dy = y - pointerY;
           const dist = Math.hypot(dx, dy);
-          if (dist < reach) y += (dy / (dist || 1)) * (1 - dist / reach) ** 2 * 90 * dpr;
+          if (dist < reach) y += (dy / (dist || 1)) * (1 - dist / reach) ** 2 * 60 * dpr;
           if (x === 0) ctx.moveTo(x, y);
           else ctx.lineTo(x, y);
         }
-        ctx.globalAlpha = 0.35 + 0.65 * Math.abs(Math.sin(i * 0.37 + time * 0.0003));
+        ctx.globalAlpha = 0.05 + 0.2 * Math.abs(Math.sin(i * 0.37 + time * 0.0003));
         ctx.stroke();
       }
     };

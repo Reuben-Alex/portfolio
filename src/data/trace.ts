@@ -76,13 +76,11 @@ export const profile = {
   ],
   about:
     "I work forward-deployed with enterprise clients at 66degrees, a Google Cloud AI Partner of the Year, taking agents built on Google ADK, Vertex AI and Gemini from discovery into production.",
-  ticker: [
-    "80% faster IT ticket closure",
-    "~$600K saved on leases",
-    "Handle time down 45% for 1000+ agents",
-    "3rd of 245, Arize track",
-    "30+ call intents",
-    "Tower space utilisation up 30%",
+  metrics: [
+    { value: "80%", label: "faster IT ticket closure" },
+    { value: "~$600K", label: "saved on leases" },
+    { value: "−45%", label: "handle time, for 1000+ contact-centre agents" },
+    { value: "3rd of 245", label: "final-round submissions, Arize track, Google Cloud Rapid Agent Hackathon" },
   ],
   email: "reubenalexa@gmail.com",
   github: GH,

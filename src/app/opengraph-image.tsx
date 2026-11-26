@@ -5,11 +5,11 @@ export const alt = `${profile.name}: ${profile.tagline}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const BG = "#ff4f1a";
-const LINE = "#140700";
-const INK = "#140700";
-const MUTED = "#140700";
-const ACCENT = "#140700";
+const BG = "#0b0c0e";
+const LINE = "#272b33";
+const INK = "#eceef1";
+const MUTED = "#8e949e";
+const ACCENT = "#5b8cff";
 
 const HEADLINE = [
   { value: "80%", label: "faster IT ticket closure" },
@@ -75,7 +75,7 @@ export default function Image() {
                   padding: "12px 20px",
                   borderRadius: 12,
                   border: `1px solid ${LINE}`,
-                  background: "#ff4f1a",
+                  background: "#131519",
                 }}
               >
                 <div style={{ color: ACCENT, fontSize: 32 }}>{h.value}</div>

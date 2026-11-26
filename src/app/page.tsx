@@ -1,4 +1,5 @@
-import { Hero, Ticker } from "@/components/Hero";
+import { AccentPicker } from "@/components/AccentPicker";
+import { Hero, Metrics } from "@/components/Hero";
 import { Archive, EndOfTrace, Results, ShowWork, Stack } from "@/components/Sections";
 import { TraceGallery } from "@/components/TraceGallery";
 import { archive, career, evals, profile, results, stack } from "@/data/trace";
@@ -23,7 +24,7 @@ export default function Home() {
         firstYear={start.getUTCFullYear()}
         lastYear={now.getUTCFullYear()}
       />
-      <Ticker items={profile.ticker} />
+      <Metrics items={profile.metrics} />
       <ShowWork profile={profile} />
       <TraceGallery root={career} nowISO={nowISO} />
       <p className="sr-only">Span groups: {groups.join(", ")}.</p>
@@ -31,6 +32,7 @@ export default function Home() {
       <Stack stack={stack} />
       <Archive archive={archive} />
       <EndOfTrace profile={profile} />
+      {process.env.NEXT_PUBLIC_PREVIEW === "1" && <AccentPicker />}
     </main>
   );
 }

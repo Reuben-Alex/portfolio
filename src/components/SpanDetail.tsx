@@ -20,7 +20,7 @@ export function SpanDetail({ span }: { span: Span }) {
       <div className="mt-4 flex flex-wrap gap-1.5">
         <span className={chip}>{KIND_LABEL[span.kind]}</span>
         {dates && <span className={chip}>{dates}</span>}
-        {span.status && <span className="label rounded bg-signal px-2 py-0.5 text-char">{span.status}</span>}
+        {span.status && <span className="label rounded border border-signal px-2 py-0.5 text-signal">{span.status}</span>}
       </div>
 
       {span.metric && (

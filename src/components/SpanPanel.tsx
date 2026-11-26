@@ -32,7 +32,7 @@ export function SpanPanel({ span, className = "" }: { span: Span; className?: st
         {panel.type === "metric" && (
           <>
             <span className="panel-big">{panel.big}</span>
-            <span className="mt-2 block max-w-[26ch] text-[clamp(0.85rem,1.4vw,1.35rem)] font-medium leading-tight">
+            <span className="panel-caption mt-2 block max-w-[26ch] text-[clamp(0.85rem,1.4vw,1.35rem)] font-medium leading-tight">
               {panel.caption}
             </span>
           </>

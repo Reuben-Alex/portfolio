@@ -1,14 +1,20 @@
 @import "tailwindcss";
 
+/* Colours stay as variables at runtime, so the accent can be changed in one place. */
+@theme {
+  --color-bg: #0b0c0e;
+  --color-surface: #131519;
+  --color-raised: #1a1d23;
+  --color-line: #272b33;
+  --color-ink: #eceef1;
+  --color-mute: #8e949e;
+  /* The one accent. Used sparingly: the active span, links and a few marks. */
+  --color-signal: #5b8cff;
+  /* Text on the accent. */
+  --color-char: #0b0c0e;
+}
+
 @theme inline {
-  --color-bg: #0b0908;
-  --color-surface: #15110f;
-  --color-line: #2e2823;
-  --color-ink: #f3efe6;
-  --color-mute: #9c958a;
-  --color-signal: #ff4f1a;
-  /* Text on the signal colour. */
-  --color-char: #140700;
   --font-display: var(--font-anton), Impact, sans-serif;
   --font-sans: var(--font-inter-tight), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
@@ -26,7 +32,7 @@ body {
 }
 
 ::selection {
-  background: var(--color-ink);
+  background: var(--color-signal);
   color: var(--color-char);
 }
 
@@ -40,7 +46,7 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid currentColor;
+  outline: 2px solid var(--color-signal);
   outline-offset: 2px;
 }
 
@@ -58,13 +64,6 @@ body {
 .hero-name > span {
   display: inline-block;
 }
-.hero-name span span {
-  display: inline-block;
-  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-.hero-name span span:hover {
-  transform: translateY(-0.06em) scaleY(1.12);
-}
 @media (max-width: 640px) {
   .hero-name {
     white-space: normal;
@@ -72,28 +71,8 @@ body {
     line-height: 0.82;
   }
   .hero-name > span {
-    white-space: nowrap;
     display: block;
-  }
-}
-
-.status-dot {
-  animation: blink 1.6s steps(2) infinite;
-}
-@keyframes blink {
-  50% {
-    opacity: 0.2;
-  }
-}
-
-.ticker-track {
-  display: inline-block;
-  white-space: nowrap;
-  animation: ticker 32s linear infinite;
-}
-@keyframes ticker {
-  to {
-    transform: translateX(-50%);
+    white-space: nowrap;
   }
 }
 
@@ -110,9 +89,7 @@ body {
   perspective: 1600px;
   perspective-origin: 50% 42%;
   touch-action: pan-y;
-  background:
-    radial-gradient(60% 50% at 50% 40%, rgb(255 79 26 / 0.09), transparent 70%),
-    var(--color-bg);
+  background: var(--color-bg);
 }
 @media (max-width: 767px) {
   .stage {
@@ -131,8 +108,8 @@ body {
   height: 80svh;
   transform: perspective(700px) rotateX(75deg);
   background:
-    linear-gradient(rgb(243 239 230 / 0.09) 1px, transparent 1px) 0 0 / 80px 80px,
-    linear-gradient(90deg, rgb(243 239 230 / 0.09) 1px, transparent 1px) 0 0 / 80px 80px;
+    linear-gradient(rgb(236 238 241 / 0.07) 1px, transparent 1px) 0 0 / 80px 80px,
+    linear-gradient(90deg, rgb(236 238 241 / 0.07) 1px, transparent 1px) 0 0 / 80px 80px;
   mask-image: radial-gradient(ellipse at 50% 0%, #000 5%, transparent 65%);
   pointer-events: none;
 }
@@ -163,13 +140,13 @@ body {
     opacity 0.5s;
 }
 .slot[data-dist="1"] {
-  filter: brightness(0.5) saturate(0.8);
+  filter: brightness(0.55) saturate(0.8);
 }
 .slot[data-dist="2"] {
-  filter: brightness(0.28) saturate(0.6);
+  filter: brightness(0.3) saturate(0.6);
 }
 .slot[data-dist="3"] {
-  filter: brightness(0.14);
+  filter: brightness(0.15);
 }
 .slot[data-dist="4"] {
   visibility: hidden;
@@ -190,12 +167,12 @@ body {
   left: 50%;
   bottom: 0;
   width: 1px;
-  height: calc(16px - var(--drop) * 0);
+  height: 16px;
   background: var(--color-mute);
 }
 .slot[data-dist="0"] .rail::before {
+  width: 2px;
   background: var(--color-signal);
-  box-shadow: 0 0 12px var(--color-signal);
 }
 
 .panel {
@@ -205,10 +182,14 @@ body {
   width: 100%;
   height: 100%;
   overflow: hidden;
+  border: 1px solid var(--color-line);
   border-radius: 14px;
   text-align: left;
   background: var(--color-surface) center / cover no-repeat;
   box-shadow: 0 40px 80px -30px #000;
+}
+.slot[data-dist="0"] .panel {
+  border-color: color-mix(in srgb, var(--color-signal) 55%, var(--color-line));
 }
 .panel-chrome {
   position: relative;
@@ -217,7 +198,8 @@ body {
   justify-content: space-between;
   gap: 12px;
   padding: 9px 14px;
-  background: rgb(11 9 8 / 0.78);
+  border-bottom: 1px solid var(--color-line);
+  background: rgb(11 12 14 / 0.82);
   color: var(--color-ink);
   backdrop-filter: blur(6px);
 }
@@ -233,31 +215,35 @@ body {
 }
 .panel-big {
   font-family: var(--font-display);
-  font-size: calc(var(--ph) * 0.5);
+  font-size: calc(var(--ph) * 0.46);
   line-height: 0.86;
   white-space: nowrap;
 }
+/* Metric panels are quiet surfaces; the tone only shifts the shade and where the accent lands. */
 .panel[data-tone="signal"] {
-  background: var(--color-signal);
-  color: var(--color-char);
+  background: color-mix(in srgb, var(--color-signal) 13%, var(--color-surface));
+}
+.panel[data-tone="signal"] .panel-big {
+  color: var(--color-signal);
 }
 .panel[data-tone="bone"] {
-  background: var(--color-ink);
-  color: var(--color-char);
+  background: var(--color-raised);
 }
 .panel[data-tone="ink"] {
-  background: #1a1512;
-  color: var(--color-signal);
+  background: var(--color-surface);
+}
+.panel-caption {
+  color: var(--color-mute);
 }
 .panel[data-type="image"]::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 45%, rgb(11 9 8 / 0.9));
+  background: linear-gradient(180deg, transparent 45%, rgb(11 12 14 / 0.92));
 }
 .panel[data-type="terminal"] {
-  background: #0d100d;
-  color: #a8f5b5;
+  background: #0c0e11;
+  color: #b9c4d6;
 }
 .panel .term {
   display: block;
@@ -288,11 +274,9 @@ body {
   height: calc(var(--row) - 3px);
   min-width: 6px;
   border-radius: 2px;
-  background: rgb(243 239 230 / 0.28);
+  background: rgb(236 238 241 / 0.26);
   cursor: pointer;
-  transition:
-    background 0.2s,
-    box-shadow 0.2s;
+  transition: background 0.2s;
 }
 .waterfall button::after {
   /* A larger hit area than the thin bar. */
@@ -302,7 +286,7 @@ body {
 }
 .waterfall button[data-dashed="true"] {
   background: transparent;
-  border: 1px dashed rgb(243 239 230 / 0.4);
+  border: 1px dashed rgb(236 238 241 / 0.38);
 }
 .waterfall button:hover {
   background: var(--color-ink);
@@ -310,7 +294,6 @@ body {
 .waterfall button[aria-current="true"] {
   background: var(--color-signal);
   border-color: var(--color-signal);
-  box-shadow: 0 0 16px var(--color-signal);
 }
 
 /* ---------- Detail ---------- */
@@ -335,12 +318,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ticker-track,
-  .status-dot,
   .pipeline-step {
     animation: none !important;
-  }
-  .hero-name span span {
-    transition: none;
   }
 }

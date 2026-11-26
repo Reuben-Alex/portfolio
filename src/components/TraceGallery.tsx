@@ -282,7 +282,7 @@ export function TraceGallery({ root, nowISO }: Props) {
 
         <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 bg-gradient-to-t from-bg via-bg/85 to-transparent px-4 pb-4 pt-24 sm:px-6">
           <p className="label text-signal">{KIND_LABEL[current.span.kind]}</p>
-          <h2 className="font-display text-[clamp(2.2rem,6.4vw,7rem)] uppercase leading-[0.92]">
+          <h2 className="font-display text-[clamp(2rem,5vw,5.2rem)] uppercase leading-[0.94]">
             {current.span.title}
           </h2>
           <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-2">
@@ -292,7 +292,7 @@ export function TraceGallery({ root, nowISO }: Props) {
             <button
               type="button"
               onClick={() => setOpenId(current.span.id)}
-              className="label pointer-events-auto cursor-pointer rounded-full bg-signal px-4 py-2 text-char transition-transform hover:scale-105"
+              className="label pointer-events-auto cursor-pointer rounded-full border border-signal px-4 py-2 text-signal transition-colors hover:bg-signal hover:text-char"
             >
               inspect span <span aria-hidden>↵</span>
             </button>

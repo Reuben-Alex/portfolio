@@ -1,24 +1,26 @@
 import type { Eval, Result, profile as Profile } from "@/data/trace";
 
 const VERDICT: Record<Result["verdict"], { mark: string; className: string }> = {
-  pass: { mark: "PASS", className: "bg-char text-ink" },
-  mixed: { mark: "PART", className: "border border-char text-char" },
-  miss: { mark: "MISS", className: "bg-signal text-char" },
+  pass: { mark: "PASS", className: "bg-ink text-char" },
+  mixed: { mark: "PART", className: "border border-mute text-ink" },
+  miss: { mark: "MISS", className: "border border-signal text-signal" },
 };
+
+const wrap = "mx-auto max-w-[100rem]";
+const eyebrow = "label text-mute";
+const h2 = "mt-4 font-display text-[clamp(2.4rem,6vw,6rem)] uppercase leading-[0.92]";
 
 /** The side-project thesis, with each kind of proof linking to the span that supplies it. */
 export function ShowWork({ profile }: { profile: typeof Profile }) {
   const { proofs } = profile;
   return (
-    <section className="bg-bg px-4 py-20 sm:px-6 sm:py-28">
-      <div className="mx-auto max-w-[100rem]">
-        <p className="label text-mute">
+    <section className="px-4 py-20 sm:px-6 sm:py-28">
+      <div className={wrap}>
+        <p className={eyebrow}>
           <span className="text-signal">#</span> thesis
         </p>
-        <p className="mt-5 font-display text-[clamp(2.6rem,8.6vw,9.5rem)] uppercase leading-[0.9]">
-          {profile.thesis}
-        </p>
-        <p className="mt-8 max-w-5xl text-[clamp(1.3rem,2.8vw,2.6rem)] font-medium leading-[1.15] text-mute">
+        <p className={h2}>{profile.thesis}</p>
+        <p className="mt-8 max-w-5xl text-[clamp(1.25rem,2.4vw,2.2rem)] font-medium leading-[1.2] text-mute">
           Through{" "}
           {proofs.map((proof, i) => (
             <span key={proof.text}>
@@ -41,60 +43,60 @@ export function ShowWork({ profile }: { profile: typeof Profile }) {
 /** Outcomes as the projects report them, misses included, then the certifications. */
 export function Results({ results, evals }: { results: Result[]; evals: Eval[] }) {
   return (
-    <section id="results" className="bg-ink px-4 py-20 text-char sm:px-6 sm:py-28">
-      <div className="mx-auto max-w-[100rem]">
-        <p className="label">
+    <section id="results" className="border-y border-line bg-surface px-4 py-20 sm:px-6 sm:py-28">
+      <div className={wrap}>
+        <p className={eyebrow}>
           <span className="text-signal">#</span> results
         </p>
-        <h2 className="mt-4 font-display text-[clamp(2.6rem,8.6vw,9.5rem)] uppercase leading-[0.9]">
-          Misses included.
-        </h2>
-        <p className="mt-5 max-w-2xl text-lg font-medium leading-snug">
+        <h2 className={h2}>Misses included.</h2>
+        <p className="mt-5 max-w-2xl text-lg leading-snug text-mute">
           Every project here reports how it did, in its own README. When something did not work,
           that is in the table too.
         </p>
 
-        <ul className="mt-12 border-t-2 border-char">
+        <ul className="mt-12 border-t border-line">
           {results.map((r) => (
-            <li key={r.name} className="border-b border-char/30">
+            <li key={r.name} className="border-b border-line">
               <a
                 href={`#span-${r.spanId}`}
-                className="group grid gap-x-6 gap-y-1 py-4 transition-[padding,background-color] hover:bg-char hover:px-4 hover:text-ink sm:grid-cols-[5.5rem_minmax(0,16rem)_1fr_auto] sm:items-baseline"
+                className="grid gap-x-6 gap-y-1 py-4 transition-colors hover:bg-raised sm:grid-cols-[5.5rem_minmax(0,17rem)_1fr_auto] sm:items-baseline sm:px-3"
               >
-                <span
-                  className={`label w-fit rounded px-2 py-0.5 group-hover:outline group-hover:outline-1 group-hover:outline-ink ${VERDICT[r.verdict].className}`}
-                >
+                <span className={`label w-fit rounded px-2 py-0.5 ${VERDICT[r.verdict].className}`}>
                   {VERDICT[r.verdict].mark}
                 </span>
-                <span className="font-display text-2xl uppercase leading-none sm:text-3xl">{r.name}</span>
-                <span className="text-base font-medium leading-snug">{r.claim}</span>
-                <span className="label">{r.label}</span>
+                <span className="text-xl font-semibold leading-tight">{r.name}</span>
+                <span className="leading-snug text-ink/80">{r.claim}</span>
+                <span className="label text-mute">{r.label}</span>
               </a>
             </li>
           ))}
         </ul>
 
-        <h3 className="label mt-20">
+        <h3 className={`${eyebrow} mt-20`}>
           <span className="text-signal">#</span> evals · {evals.length} of {evals.length} passing
         </h3>
-        <ul className="mt-4 grid gap-x-10 border-t-2 border-char sm:grid-cols-2">
+        <ul className="mt-4 grid gap-x-10 border-t border-line sm:grid-cols-2">
           {evals.map((e) => {
             const body = (
               <>
-                <span className="label rounded bg-char px-2 py-0.5 text-ink">PASS</span>
-                <span className="min-w-0 flex-1 font-medium leading-snug">{e.name}</span>
-                <span className="label hidden shrink-0 lg:inline">{e.issuer}</span>
-                {e.href && <span aria-hidden>↗</span>}
+                <span className="label rounded border border-line px-2 py-0.5 text-signal">PASS</span>
+                <span className="min-w-0 flex-1 leading-snug">{e.name}</span>
+                <span className="label hidden shrink-0 text-mute lg:inline">{e.issuer}</span>
+                {e.href && (
+                  <span aria-hidden className="text-mute">
+                    ↗
+                  </span>
+                )}
               </>
             );
             return (
-              <li key={e.name} className="border-b border-char/30">
+              <li key={e.name} className="border-b border-line">
                 {e.href ? (
                   <a
                     href={e.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-3 py-3 underline-offset-4 hover:underline"
+                    className="flex items-center gap-3 py-3 transition-colors hover:text-signal"
                   >
                     {body}
                   </a>
@@ -113,24 +115,24 @@ export function Results({ results, evals }: { results: Result[]; evals: Eval[] }
 /** What the work is built with, laid out like a span's attributes. */
 export function Stack({ stack }: { stack: { name: string; items: string[] }[] }) {
   return (
-    <section id="stack" className="bg-bg px-4 py-20 sm:px-6 sm:py-28">
-      <div className="mx-auto max-w-[100rem]">
-        <p className="label text-mute">
+    <section id="stack" className="px-4 py-20 sm:px-6 sm:py-28">
+      <div className={wrap}>
+        <p className={eyebrow}>
           <span className="text-signal">#</span> attributes
         </p>
-        <h2 className="mt-4 font-display text-[clamp(2.6rem,8.6vw,9.5rem)] uppercase leading-[0.9]">
-          Built with.
-        </h2>
+        <h2 className={h2}>Built with.</h2>
         <dl className="mt-12 border-t border-line">
           {stack.map((group) => (
             <div
               key={group.name}
               className="grid gap-x-8 gap-y-2 border-b border-line py-5 sm:grid-cols-[16rem_1fr] sm:items-baseline"
             >
-              <dt className="font-mono text-sm text-signal">stack.{group.name}</dt>
-              <dd className="flex flex-wrap gap-x-3 gap-y-1 text-[clamp(1.15rem,2.2vw,2rem)] font-medium leading-tight">
+              <dt className="font-mono text-sm text-mute">
+                stack.<span className="text-signal">{group.name}</span>
+              </dt>
+              <dd className="flex flex-wrap gap-x-3 gap-y-1 text-[clamp(1.1rem,1.8vw,1.6rem)] font-medium leading-tight">
                 {group.items.map((item, i) => (
-                  <span key={item} className="transition-colors hover:text-signal">
+                  <span key={item}>
                     {item}
                     {i < group.items.length - 1 && <span className="ml-3 text-line">/</span>}
                   </span>
@@ -144,34 +146,38 @@ export function Stack({ stack }: { stack: { name: string; items: string[] }[] })
   );
 }
 
-/** Earlier and smaller work, as an oversized index. */
+/** Earlier and smaller work, as a plain index. */
 export function Archive({ archive }: { archive: { name: string; note: string; year: string; href: string }[] }) {
   return (
-    <section id="archive" className="bg-signal px-4 py-20 text-char sm:px-5 sm:py-24">
-      <p className="label flex justify-between">
-        <span>◆ archive · earlier spans</span>
-        <span>{archive.length} entries</span>
-      </p>
-      <ul className="mt-4 border-t border-char">
-        {archive.map((entry, i) => (
-          <li key={entry.name} className="border-b border-char">
-            <a
-              href={entry.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="grid items-baseline gap-x-5 py-2 transition-[padding,background-color,color] hover:bg-char hover:px-4 hover:text-signal sm:grid-cols-[4ch_1fr_auto]"
-            >
-              <span className="label">{String(i + 1).padStart(2, "0")}</span>
-              <span className="font-display text-[clamp(2rem,6.4vw,7.5rem)] uppercase leading-[0.98]">
-                {entry.name}
-              </span>
-              <span className="text-base font-medium sm:text-right sm:text-lg">
-                {entry.note} · {entry.year} <span aria-hidden>↗</span>
-              </span>
-            </a>
-          </li>
-        ))}
-      </ul>
+    <section id="archive" className="border-t border-line bg-surface px-4 py-20 sm:px-6 sm:py-28">
+      <div className={wrap}>
+        <p className={`${eyebrow} flex justify-between`}>
+          <span>
+            <span className="text-signal">#</span> archive · earlier spans
+          </span>
+          <span>{archive.length} entries</span>
+        </p>
+        <ul className="mt-6 border-t border-line">
+          {archive.map((entry, i) => (
+            <li key={entry.name} className="border-b border-line">
+              <a
+                href={entry.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group grid items-baseline gap-x-5 gap-y-1 py-4 transition-colors hover:bg-raised sm:grid-cols-[4ch_1fr_auto] sm:px-3"
+              >
+                <span className="label text-mute">{String(i + 1).padStart(2, "0")}</span>
+                <span className="font-display text-[clamp(1.6rem,3.6vw,3.6rem)] uppercase leading-none transition-colors group-hover:text-signal">
+                  {entry.name}
+                </span>
+                <span className="text-mute sm:text-right">
+                  {entry.note} · {entry.year} <span aria-hidden>↗</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }
@@ -183,34 +189,27 @@ export function EndOfTrace({ profile }: { profile: typeof Profile }) {
     ["Devpost", profile.devpost],
   ] as const;
   return (
-    <footer id="contact" className="bg-bg px-4 pb-10 pt-20 sm:px-6 sm:pt-28">
-      <div className="mx-auto max-w-[100rem]">
-        <div className="label flex items-center gap-4 text-mute" aria-hidden>
-          <span className="h-px flex-1 bg-line" />
-          end of trace
-          <span className="h-px flex-1 bg-line" />
-        </div>
-        <p className="mt-14 font-display text-[clamp(3rem,13vw,15rem)] uppercase leading-[0.86]">
+    <footer id="contact" className="border-t border-line px-4 pb-10 pt-20 sm:px-6 sm:pt-28">
+      <div className={wrap}>
+        <p className={eyebrow}>
+          <span className="text-signal">#</span> end of trace
+        </p>
+        <p className="mt-4 font-display text-[clamp(2.8rem,9vw,9rem)] uppercase leading-[0.9]">
           Start the <span className="text-signal">next span.</span>
         </p>
-        <p className="mt-6 max-w-xl text-xl font-medium leading-snug text-ink/80">
+        <p className="mt-6 max-w-xl text-xl leading-snug text-mute">
           If you are hiring for agentic AI work, I would like to hear from you.
         </p>
         <a
           href={`mailto:${profile.email}`}
-          className="mt-8 inline-block break-all rounded-full bg-signal px-6 py-4 font-mono text-base text-char transition-transform hover:scale-[1.03] sm:text-xl"
+          className="mt-8 inline-block break-all rounded-full border border-ink px-6 py-4 font-mono text-base transition-colors hover:bg-ink hover:text-char sm:text-xl"
         >
           {profile.email}
         </a>
-        <ul className="label mt-10 flex flex-wrap gap-x-8 gap-y-3 border-t border-line pt-6 text-mute">
+        <ul className="label mt-12 flex flex-wrap gap-x-8 gap-y-3 border-t border-line pt-6 text-mute">
           {links.map(([name, href]) => (
             <li key={name}>
-              <a
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline-offset-4 hover:text-ink hover:underline"
-              >
+              <a href={href} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-ink">
                 {name} ↗
               </a>
             </li>
