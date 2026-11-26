@@ -25,6 +25,10 @@ describe("server-rendered page", () => {
     // No figures, pictures or long copy compete with the name.
     expect(hero.textContent).not.toMatch(/\d+%|\$\d/);
     expect(hero.querySelectorAll("img, dl")).toHaveLength(0);
+    // The rings behind the name are decoration only.
+    const rings = hero.querySelector("[data-rings]")!;
+    expect(rings).toHaveAttribute("aria-hidden", "true");
+    expect(rings.children).toHaveLength(5);
   });
 
   it("tells the rest in the about section", () => {
