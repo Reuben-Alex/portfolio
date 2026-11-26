@@ -92,3 +92,18 @@ export function barFor(item: FlatSpan, range: Range, now: Date): Bar | null {
   if (parent?.start) return { ...datedBar(parent, range, now), dashed: true };
   return null;
 }
+
+export const KIND_LABEL: Record<Span["kind"], string> = {
+  group: "group",
+  role: "role",
+  engagement: "client engagement",
+  project: "side project",
+};
+
+/** When a span ran, e.g. "Jun 2025 – present". Null for undated spans. */
+export function dateRange(span: Span): string | null {
+  if (!span.start) return null;
+  const from = formatMonth(parseDay(span.start));
+  const to = span.end ? formatMonth(parseDay(span.end)) : "present";
+  return from === to ? from : `${from} – ${to}`;
+}

@@ -1,100 +1,320 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-bg: #060912;
-  --color-surface: #0d1424;
-  --color-line: #1e2a44;
-  --color-ink: #e9edf6;
-  --color-muted: #8d99b3;
-  --color-accent: #ffb347;
-  --color-ice: #7fd8ff;
-  --font-display: var(--font-bricolage);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: #0b0908;
+  --color-surface: #15110f;
+  --color-line: #2e2823;
+  --color-ink: #f3efe6;
+  --color-mute: #9c958a;
+  --color-signal: #ff4f1a;
+  /* Text on the signal colour. */
+  --color-char: #140700;
+  --font-display: var(--font-anton), Impact, sans-serif;
+  --font-sans: var(--font-inter-tight), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 }
 
 html {
   color-scheme: dark;
-  scroll-behavior: smooth;
-  /* Keep keyboard-focused rows clear of the sticky header. */
-  scroll-padding-top: 4rem;
+  scroll-padding-top: 1rem;
 }
 
 body {
   background: var(--color-bg);
   color: var(--color-ink);
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-family: var(--font-sans);
 }
 
 ::selection {
-  background: rgb(255 179 71 / 0.3);
+  background: var(--color-ink);
+  color: var(--color-char);
 }
 
-/* Faint grid and a glow behind the hero, fading out down the page. */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
+@layer components {
+  .label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* ---------- Hero ---------- */
+
+.hero-name {
+  font-family: var(--font-display);
+  font-size: clamp(4.2rem, 19.4vw, 30rem);
+  line-height: 0.84;
+  text-transform: uppercase;
+  text-align: center;
+  white-space: nowrap;
+  padding: 0.07em 0 0.02em;
+}
+.hero-name > span {
+  display: inline-block;
+}
+.hero-name span span {
+  display: inline-block;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.hero-name span span:hover {
+  transform: translateY(-0.06em) scaleY(1.12);
+}
+@media (max-width: 640px) {
+  .hero-name {
+    white-space: normal;
+    font-size: 31vw;
+    line-height: 0.82;
+  }
+  .hero-name > span {
+    white-space: nowrap;
+    display: block;
+  }
+}
+
+.status-dot {
+  animation: blink 1.6s steps(2) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0.2;
+  }
+}
+
+.ticker-track {
+  display: inline-block;
+  white-space: nowrap;
+  animation: ticker 32s linear infinite;
+}
+@keyframes ticker {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- Trace gallery ---------- */
+
+.stage {
+  --ph: min(46svh, 30vw);
+  --pw: min(calc(var(--ph) * 1.62), 50vw);
+  --r: calc(var(--pw) * var(--k));
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  perspective: 1600px;
+  perspective-origin: 50% 42%;
+  touch-action: pan-y;
+  background:
+    radial-gradient(60% 50% at 50% 40%, rgb(255 79 26 / 0.09), transparent 70%),
+    var(--color-bg);
+}
+@media (max-width: 767px) {
+  .stage {
+    --pw: min(84vw, 60svh);
+    --ph: min(calc(var(--pw) * 0.72), 38svh);
+    perspective: 1000px;
+  }
+}
+
+/* A floor grid receding under the ring. */
+.floor {
+  position: absolute;
+  left: -50%;
+  right: -50%;
+  bottom: -30svh;
+  height: 80svh;
+  transform: perspective(700px) rotateX(75deg);
+  background:
+    linear-gradient(rgb(243 239 230 / 0.09) 1px, transparent 1px) 0 0 / 80px 80px,
+    linear-gradient(90deg, rgb(243 239 230 / 0.09) 1px, transparent 1px) 0 0 / 80px 80px;
+  mask-image: radial-gradient(ellipse at 50% 0%, #000 5%, transparent 65%);
   pointer-events: none;
-  background-image:
-    radial-gradient(700px 420px at 12% -5%, rgb(127 216 255 / 0.08), transparent 70%),
-    linear-gradient(rgb(30 42 68 / 0.45) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(30 42 68 / 0.45) 1px, transparent 1px);
-  background-size:
-    auto,
-    56px 56px,
-    56px 56px;
-  mask-image: linear-gradient(to bottom, black, transparent 85%);
 }
 
-/* Pointer-following glow on the trace card. --mx/--my are set from TraceView. */
-.glow-surface {
-  position: relative;
+.ring {
+  position: absolute;
+  left: 50%;
+  top: 41%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  transform: translateZ(calc(var(--r) * -1)) rotateX(-2deg);
+  will-change: transform;
 }
-.glow-surface::before {
+
+/* One panel on the ring. Nested spans sit lower, like rows of a waterfall. */
+.slot {
+  position: absolute;
+  width: var(--pw);
+  height: var(--ph);
+  left: calc(var(--pw) / -2);
+  top: calc(var(--ph) / -2);
+  transform: rotateY(calc(var(--i) * var(--step))) translateZ(var(--r)) translateY(var(--drop));
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  transition:
+    filter 0.5s,
+    opacity 0.5s;
+}
+.slot[data-dist="1"] {
+  filter: brightness(0.5) saturate(0.8);
+}
+.slot[data-dist="2"] {
+  filter: brightness(0.28) saturate(0.6);
+}
+.slot[data-dist="3"] {
+  filter: brightness(0.14);
+}
+.slot[data-dist="4"] {
+  visibility: hidden;
+}
+
+/* The rail under each panel: the span's place in the trace. */
+.rail {
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  top: calc(100% + 16px - var(--drop));
+  height: 1px;
+  background: var(--color-line);
+}
+.rail::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 1px;
+  height: calc(16px - var(--drop) * 0);
+  background: var(--color-mute);
+}
+.slot[data-dist="0"] .rail::before {
+  background: var(--color-signal);
+  box-shadow: 0 0 12px var(--color-signal);
+}
+
+.panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 14px;
+  text-align: left;
+  background: var(--color-surface) center / cover no-repeat;
+  box-shadow: 0 40px 80px -30px #000;
+}
+.panel-chrome {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 14px;
+  background: rgb(11 9 8 / 0.78);
+  color: var(--color-ink);
+  backdrop-filter: blur(6px);
+}
+.panel-body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: clamp(12px, 2.2vw, 26px);
+}
+.panel-big {
+  font-family: var(--font-display);
+  font-size: calc(var(--ph) * 0.5);
+  line-height: 0.86;
+  white-space: nowrap;
+}
+.panel[data-tone="signal"] {
+  background: var(--color-signal);
+  color: var(--color-char);
+}
+.panel[data-tone="bone"] {
+  background: var(--color-ink);
+  color: var(--color-char);
+}
+.panel[data-tone="ink"] {
+  background: #1a1512;
+  color: var(--color-signal);
+}
+.panel[data-type="image"]::after {
   content: "";
   position: absolute;
   inset: 0;
-  pointer-events: none;
-  background: radial-gradient(
-    420px circle at var(--mx, -999px) var(--my, -999px),
-    rgb(255 179 71 / 0.08),
-    transparent 70%
-  );
-  opacity: 0;
-  transition: opacity 0.3s;
+  background: linear-gradient(180deg, transparent 45%, rgb(11 9 8 / 0.9));
 }
-.glow-surface:hover::before {
-  opacity: 1;
+.panel[data-type="terminal"] {
+  background: #0d100d;
+  color: #a8f5b5;
 }
-
-/* Stream-in. data-phase is "static" in server HTML, so nothing is hidden without JavaScript. */
-ul[data-phase="pending"] .span-row {
-  opacity: 0;
-}
-ul[data-phase="run"] .span-row {
-  animation: row-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  animation-delay: calc(var(--i) * 55ms);
-}
-ul[data-phase="run"] [data-bar] {
-  transform-origin: left center;
-  animation: bar-grow 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  animation-delay: calc(var(--i) * 55ms + 150ms);
-}
-@keyframes row-in {
-  from {
-    opacity: 0;
-    translate: -12px 0;
-  }
-}
-@keyframes bar-grow {
-  from {
-    scale: 0 1;
-  }
+.panel .term {
+  display: block;
+  font: 500 clamp(0.62rem, 1vw, 0.95rem) / 1.55 var(--font-mono);
+  white-space: pre-wrap;
 }
 
-/* A project's pipeline steps light up in turn. Delay and duration are set per step. */
+/* Outside the 3D stage (no scripts, or reduced motion) a panel is a plain card. */
+.card-panel {
+  --ph: clamp(190px, 26vw, 300px);
+  height: var(--ph);
+}
+
+/* ---------- The waterfall scrubber ---------- */
+
+.waterfall {
+  position: relative;
+  height: calc(var(--rows) * var(--row) + 18px);
+  --row: 8px;
+}
+@media (max-width: 767px) {
+  .waterfall {
+    --row: 5px;
+  }
+}
+.waterfall button {
+  position: absolute;
+  height: calc(var(--row) - 3px);
+  min-width: 6px;
+  border-radius: 2px;
+  background: rgb(243 239 230 / 0.28);
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    box-shadow 0.2s;
+}
+.waterfall button::after {
+  /* A larger hit area than the thin bar. */
+  content: "";
+  position: absolute;
+  inset: -3px -4px;
+}
+.waterfall button[data-dashed="true"] {
+  background: transparent;
+  border: 1px dashed rgb(243 239 230 / 0.4);
+}
+.waterfall button:hover {
+  background: var(--color-ink);
+}
+.waterfall button[aria-current="true"] {
+  background: var(--color-signal);
+  border-color: var(--color-signal);
+  box-shadow: 0 0 16px var(--color-signal);
+}
+
+/* ---------- Detail ---------- */
+
 .pipeline-step {
   animation-name: step-pulse;
   animation-iteration-count: infinite;
@@ -106,41 +326,21 @@ ul[data-phase="run"] [data-bar] {
   100% {
     border-color: var(--color-line);
     color: var(--color-ink);
-    box-shadow: none;
   }
   8%,
   22% {
-    border-color: var(--color-accent);
-    color: var(--color-accent);
-    box-shadow: 0 0 14px rgb(255 179 71 / 0.3);
-  }
-}
-
-.status-dot {
-  animation: status-ping 2.4s ease-out infinite;
-}
-@keyframes status-ping {
-  0% {
-    box-shadow: 0 0 0 0 rgb(255 179 71 / 0.6);
-  }
-  70%,
-  100% {
-    box-shadow: 0 0 0 6px rgb(255 179 71 / 0);
+    border-color: var(--color-signal);
+    color: var(--color-signal);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .span-row,
-  [data-bar],
-  .pipeline-step,
-  .status-dot {
+  .ticker-track,
+  .status-dot,
+  .pipeline-step {
     animation: none !important;
-    opacity: 1 !important;
   }
-  .glow-surface::before {
-    display: none;
+  .hero-name span span {
+    transition: none;
   }
 }

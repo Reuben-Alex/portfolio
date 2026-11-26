@@ -1,44 +1,70 @@
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import Home from "@/app/page";
-import { career, evals, profile } from "@/data/trace";
-import { flatten } from "@/lib/trace";
+import { archive, career, evals, profile, results, stack } from "@/data/trace";
+import { siteMetadata } from "@/lib/site";
+import { dateRange, flatten } from "@/lib/trace";
 
 // What a visitor without JavaScript receives.
 const html = renderToStaticMarkup(<Home />);
 const doc = document.createElement("div");
 doc.innerHTML = html;
-const text = doc.textContent ?? "";
+const text = (doc.textContent ?? "").replace(/\s+/g, " ");
 
 describe("server-rendered page", () => {
-  it("contains the hero", () => {
-    expect(text).toContain(profile.name);
+  it("opens with who he is and what he does", () => {
+    expect(doc.querySelector("h1")).toHaveTextContent(/reuben\s*alex/i);
     expect(text).toContain(profile.tagline);
-    expect(text).toContain("3rd of 245");
-    expect(text).toContain("80%");
-    expect(text).toContain("$600K");
+    expect(text).toContain(profile.role);
+    for (const p of profile.proofs) expect(text).toContain(p.text);
   });
 
-  it("contains every span id and result", () => {
+  it("contains every span, group headings included", () => {
     for (const { span } of flatten(career)) {
       expect(text).toContain(span.id);
       if (span.summary) expect(text).toContain(span.summary);
     }
   });
 
-  it("contains every eval", () => {
+  it("contains the results, the certifications, the stack and the archive", () => {
+    for (const r of results) expect(text).toContain(r.claim);
     for (const e of evals) expect(text).toContain(e.name);
+    for (const g of stack) for (const item of g.items) expect(text).toContain(item);
+    for (const a of archive) expect(text).toContain(a.name);
   });
 
-  it("links to email, GitHub and LinkedIn", () => {
+  it("links to every way of reaching him", () => {
     const hrefs = [...doc.querySelectorAll("a")].map((a) => a.getAttribute("href"));
-    expect(hrefs).toContain("mailto:reubenalexa@gmail.com");
-    expect(hrefs).toContain(profile.github);
-    expect(hrefs).toContain(profile.linkedin);
+    for (const href of [`mailto:${profile.email}`, profile.github, profile.linkedin, profile.devpost]) {
+      expect(hrefs).toContain(href);
+    }
+  });
+
+  it("points in-page links at things that exist", () => {
+    const targets = [...doc.querySelectorAll('a[href^="#"]')].map((a) => a.getAttribute("href")!);
+    expect(targets.length).toBeGreaterThan(8);
+    for (const t of targets) expect(doc.querySelector(`#${CSS.escape(t.slice(1))}`), t).not.toBeNull();
   });
 
   it("leaves out what was excluded", () => {
     expect(text.toLowerCase()).not.toContain("university");
     expect(text.toLowerCase()).not.toContain("résumé");
+  });
+});
+
+describe("dateRange", () => {
+  const span = (start?: string, end?: string | null) => ({ id: "x", title: "X", kind: "role" as const, start, end });
+  it("describes when a span ran", () => {
+    expect(dateRange(span("2025-06-01", null))).toBe("Jun 2025 – present");
+    expect(dateRange(span("2024-09-01", "2025-06-01"))).toBe("Sep 2024 – Jun 2025");
+    expect(dateRange(span("2026-06-08", "2026-06-09"))).toBe("Jun 2026");
+    expect(dateRange(span())).toBeNull();
+  });
+});
+
+describe("metadata", () => {
+  it("names him and carries the sourced hackathon wording", () => {
+    expect(String(siteMetadata.title)).toContain("Reuben Alex");
+    expect(siteMetadata.description).toContain("3rd of 245 final-round submissions");
   });
 });

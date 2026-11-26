@@ -43,7 +43,7 @@ describe("flatten and count", () => {
   });
 
   it("counts every node of the real tree", () => {
-    expect(countSpans(career)).toBe(14);
+    expect(countSpans(career)).toBe(17);
   });
 });
 

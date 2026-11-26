@@ -5,11 +5,17 @@ export const alt = `${profile.name}: ${profile.tagline}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const BG = "#060912";
-const LINE = "#1e2a44";
-const INK = "#e9edf6";
-const MUTED = "#8d99b3";
-const ACCENT = "#ffb347";
+const BG = "#ff4f1a";
+const LINE = "#140700";
+const INK = "#140700";
+const MUTED = "#140700";
+const ACCENT = "#140700";
+
+const HEADLINE = [
+  { value: "80%", label: "faster IT ticket closure" },
+  { value: "~$600K", label: "saved on leases" },
+  { value: "3rd of 245", label: "final-round submissions, Arize track, Google Cloud Rapid Agent Hackathon" },
+];
 
 // Decorative bars echoing the waterfall: [left %, width %, solid?]
 const BARS: [number, number, boolean][] = [
@@ -58,7 +64,7 @@ export default function Image() {
             {profile.tagline}
           </div>
           <div style={{ display: "flex", marginTop: 28 }}>
-            {profile.headline.map((h) => (
+            {HEADLINE.map((h) => (
               <div
                 key={h.label}
                 style={{
@@ -69,7 +75,7 @@ export default function Image() {
                   padding: "12px 20px",
                   borderRadius: 12,
                   border: `1px solid ${LINE}`,
-                  background: "#0d1424",
+                  background: "#ff4f1a",
                 }}
               >
                 <div style={{ color: ACCENT, fontSize: 32 }}>{h.value}</div>
@@ -90,7 +96,8 @@ export default function Image() {
                   width: `${width}%`,
                   height: 10,
                   borderRadius: 5,
-                  background: solid ? ACCENT : "#2b3a5c",
+                  background: ACCENT,
+                  opacity: solid ? 1 : 0.45,
                 }}
               />
             </div>
