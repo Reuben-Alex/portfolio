@@ -1,5 +1,6 @@
 import { ProjectViewer } from "@/components/ProjectViewer";
 import type { Eval, Span, profile as Profile } from "@/data/trace";
+import { googleCloudIcon, iconFor } from "@/lib/icons";
 import { barFor, dateRange, type FlatSpan, type Range } from "@/lib/trace";
 
 const wrap = "mx-auto max-w-6xl";
@@ -7,6 +8,15 @@ const section = "border-t border-line px-5 py-20 sm:py-24";
 const eyebrow = "text-xs uppercase tracking-[0.35em] text-mute";
 const h2 = "mt-4 text-3xl font-semibold tracking-tight sm:text-4xl";
 const chip = "label rounded border border-line px-2 py-0.5 text-mute";
+
+/** A brand mark drawn in the text colour, so logos sit quietly beside the words. */
+function Logo({ path, className }: { path: string; className: string }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className={className} fill="currentColor">
+      <path d={path} />
+    </svg>
+  );
+}
 
 /** What he does, specifically: the job, the engagements, and how each side project shows its work. */
 export function About({ profile }: { profile: typeof Profile }) {
@@ -148,6 +158,14 @@ export function Certifications({ evals }: { evals: Eval[] }) {
           {evals.map((e) => {
             const body = (
               <>
+                {e.badge ? (
+                  // eslint-disable-next-line @next/next/no-img-element -- a small remote badge, lazy-loaded
+                  <img src={e.badge} alt="" width={32} height={32} loading="lazy" className="h-8 w-8 shrink-0 rounded-full bg-white object-cover" />
+                ) : (
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line">
+                    <Logo path={googleCloudIcon.path} className="h-4 w-4 text-mute" />
+                  </span>
+                )}
                 <span className="min-w-0 flex-1 leading-snug">{e.name}</span>
                 <span className="label hidden shrink-0 text-mute lg:inline">{e.issuer}</span>
                 {e.href && (
@@ -164,12 +182,12 @@ export function Certifications({ evals }: { evals: Eval[] }) {
                     href={e.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-3 py-3.5 transition-colors hover:text-signal"
+                    className="flex items-center gap-3.5 py-3 transition-colors hover:text-signal"
                   >
                     {body}
                   </a>
                 ) : (
-                  <span className="flex items-center gap-3 py-3.5">{body}</span>
+                  <span className="flex items-center gap-3.5 py-3">{body}</span>
                 )}
               </li>
             );
@@ -194,12 +212,16 @@ export function Stack({ stack }: { stack: { name: string; items: string[] }[] })
             >
               <dt className="font-mono text-sm text-mute">{group.name}</dt>
               <dd className="flex flex-wrap gap-x-3 gap-y-1 text-lg leading-snug">
-                {group.items.map((item, i) => (
-                  <span key={item}>
-                    {item}
-                    {i < group.items.length - 1 && <span className="ml-3 text-line">/</span>}
-                  </span>
-                ))}
+                {group.items.map((item, i) => {
+                  const icon = iconFor(item);
+                  return (
+                    <span key={item} className="inline-flex items-center">
+                      {icon && <Logo path={icon.path} className="mr-2 h-3.5 w-3.5 shrink-0 text-mute" />}
+                      {item}
+                      {i < group.items.length - 1 && <span className="ml-3 text-line">/</span>}
+                    </span>
+                  );
+                })}
               </dd>
             </div>
           ))}

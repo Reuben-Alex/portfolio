@@ -36,6 +36,8 @@ export interface Eval {
   name: string;
   issuer: string;
   href?: string;
+  /** The badge image, as issued. */
+  badge?: string;
 }
 
 const GH = "https://github.com/Reuben-Alex";
@@ -54,7 +56,7 @@ export const profile = {
     "That has meant six client engagements so far, in IT and HR support, manufacturing, contact centres and healthcare. Most of the work is wiring agents into systems a company already runs, such as ServiceNow, SAP SuccessFactors, Genesys and BigQuery, and then measuring what changed.",
   ],
   /** The side-project thesis, from the GitHub profile. */
-  thesis: "On the side I build agents that have to show their work.",
+  thesis: "On the side I build software that has to show its work.",
   /** How each project shows its work. */
   proofs: [
     {
@@ -300,15 +302,16 @@ export const career: Span = {
 };
 
 const CREDLY = "https://www.credly.com/badges";
+const BADGE = "https://images.credly.com/size/110x110/images";
 export const evals: Eval[] = [
-  { name: "Professional Machine Learning Engineer", issuer: "Google Cloud", href: `${CREDLY}/50b48f39-d11d-4cdf-a907-ebb38c4df6eb` },
-  { name: "Generative AI Leader", issuer: "Google Cloud", href: `${CREDLY}/9524e71a-3eb0-45bb-94fe-4d5b0f2380b4` },
-  { name: "Gemini Enterprise Forward Deployed Engineer", issuer: "Google Cloud", href: `${CREDLY}/f758dcfc-3962-4990-86f0-9a2ee2c824e4` },
+  { name: "Professional Machine Learning Engineer", issuer: "Google Cloud", href: `${CREDLY}/50b48f39-d11d-4cdf-a907-ebb38c4df6eb`, badge: `${BADGE}/05e71e7e-92a1-4821-8530-4176b2e3c4b4/image.png` },
+  { name: "Generative AI Leader", issuer: "Google Cloud", href: `${CREDLY}/9524e71a-3eb0-45bb-94fe-4d5b0f2380b4`, badge: `${BADGE}/ec23e41a-0f32-4a98-9c00-28925621b281/blob` },
+  { name: "Gemini Enterprise Forward Deployed Engineer", issuer: "Google Cloud", href: `${CREDLY}/f758dcfc-3962-4990-86f0-9a2ee2c824e4`, badge: `${BADGE}/6cd4257b-08f6-4d82-9f62-150796775d9e/blob` },
   { name: "Partner Specialist: Gemini Enterprise Agent Development and Deployment", issuer: "Google Cloud Partner" },
-  { name: "Build and Deploy ML Solutions on Vertex AI", issuer: "Skill badge", href: `${CREDLY}/02bf0a72-3575-4f49-b827-c6b5f0ae9dd5` },
-  { name: "Orchestrate LLM Solutions with LangChain", issuer: "Skill badge", href: `${CREDLY}/cc7166d0-9670-416f-afd6-da14b866afab` },
-  { name: "Prepare Data for ML APIs on Google Cloud", issuer: "Skill badge", href: `${CREDLY}/f49b0324-9120-409e-b141-feab9e06df38` },
-  { name: "Text Prompt Engineering Techniques", issuer: "Skill badge", href: `${CREDLY}/f424625b-9bf5-4829-a920-0c316d03c6ad` },
+  { name: "Build and Deploy ML Solutions on Vertex AI", issuer: "Skill badge", href: `${CREDLY}/02bf0a72-3575-4f49-b827-c6b5f0ae9dd5`, badge: `${BADGE}/f4c342c9-af98-4352-b54a-a8a166ee8f68/image.png` },
+  { name: "Orchestrate LLM Solutions with LangChain", issuer: "Skill badge", href: `${CREDLY}/cc7166d0-9670-416f-afd6-da14b866afab`, badge: `${BADGE}/008980dd-0667-46df-85e1-4f8e2d2c9428/image.png` },
+  { name: "Prepare Data for ML APIs on Google Cloud", issuer: "Skill badge", href: `${CREDLY}/f49b0324-9120-409e-b141-feab9e06df38`, badge: `${BADGE}/68756311-9319-4eeb-a2b7-76defc8dd8a2/image.png` },
+  { name: "Text Prompt Engineering Techniques", issuer: "Skill badge", href: `${CREDLY}/f424625b-9bf5-4829-a920-0c316d03c6ad`, badge: `${BADGE}/50f95389-785b-48aa-b16b-ebab1bcce020/image.png` },
 ];
 
 /** What the work above is built with, grouped the way a trace groups attributes. */
