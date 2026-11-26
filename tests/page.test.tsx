@@ -37,8 +37,11 @@ describe("server-rendered page", () => {
 
   it("tells the rest in the about section", () => {
     const about = doc.querySelector("#about")!;
-    expect(about.textContent).toContain("66degrees");
-    for (const p of profile.proofs) expect(about.textContent).toContain(p.text);
+    for (const paragraph of profile.about) expect(about.textContent).toContain(paragraph);
+    for (const p of profile.proofs) {
+      expect(about.textContent).toContain(p.text);
+      expect(about.querySelector(`a[href="#span-${p.spanId}"]`), p.spanId).toHaveTextContent(p.name);
+    }
     for (const m of profile.metrics) expect(about.textContent).toContain(m.value);
   });
 

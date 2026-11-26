@@ -48,17 +48,41 @@ export const profile = {
   location: "Bengaluru, India",
   tagline: "I build AI agents that run inside real enterprise systems.",
   /** Short lines the first screen types out, one after another. */
-  intro: ["Hi, I'm Reuben Alex", "I build AI agents", "I ship them to production"],
+  intro: ["Hi, I'm Reuben Alex", "I build AI agents in production", "I make them show their work"],
+  about: [
+    "I'm an Associate AI/ML Engineer at 66degrees, a Google Cloud AI Partner of the Year. I work forward-deployed: I work directly with a client's team to find the use case, build the agent on Google ADK, Vertex AI and Gemini Enterprise, and take it into production.",
+    "That has meant six client engagements so far, in IT and HR support, manufacturing, contact centres and healthcare. Most of the work is wiring agents into systems a company already runs, such as ServiceNow, SAP SuccessFactors, Genesys and BigQuery, and then measuring what changed.",
+  ],
   /** The side-project thesis, from the GitHub profile. */
   thesis: "On the side I build agents that have to show their work.",
+  /** How each project shows its work. */
   proofs: [
-    { text: "traces", spanId: "clintrace" },
-    { text: "a working exploit", spanId: "re_entry" },
-    { text: "a nurse's override", spanId: "clintrace" },
-    { text: "judges who never saw the code", spanId: "tough_crowd" },
+    {
+      spanId: "clintrace",
+      name: "ClinTrace",
+      text: "traces every triage step, and recalibrates from a nurse's override without retraining",
+    },
+    {
+      spanId: "re_entry",
+      name: "Re-entry",
+      text: "reports a smart-contract bug only after it has exploited it, then proves the fix",
+    },
+    {
+      spanId: "revenant",
+      name: "Revenant",
+      text: "tests each wildfire season against a chance baseline before it claims anything",
+    },
+    {
+      spanId: "tough_crowd",
+      name: "Tough Crowd",
+      text: "puts an agent's film in front of three judges who never saw the code",
+    },
+    {
+      spanId: "adk_upgrade_check",
+      name: "adk-upgrade-check",
+      text: "finds the code a Google ADK upgrade will break, without running it",
+    },
   ],
-  about:
-    "I work forward-deployed with enterprise clients at 66degrees, a Google Cloud AI Partner of the Year, taking agents built on Google ADK, Vertex AI and Gemini from discovery into production.",
   metrics: [
     { value: "80%", label: "faster IT ticket closure" },
     { value: "~$600K", label: "saved on leases" },

@@ -91,8 +91,27 @@ describe("trace data", () => {
     expect(all.filter((s) => s.video)).toHaveLength(2);
   });
 
-  it("links each proof to a featured project", () => {
-    for (const p of profile.proofs) expect(byId(p.spanId)?.kind, p.spanId).toBe("project");
+  it("links each proof to a featured project, by name", () => {
+    for (const p of profile.proofs) {
+      expect(byId(p.spanId)?.kind, p.spanId).toBe("project");
+      expect(p.name).toBe(byId(p.spanId).title);
+      expect(p.text.trim().length).toBeGreaterThan(20);
+    }
+  });
+
+  it("types an introduction that goes past the generic", () => {
+    expect(profile.intro).toHaveLength(3);
+    expect(profile.intro[0]).toBe("Hi, I'm Reuben Alex");
+    expect(profile.intro[1]).toBe("I build AI agents in production");
+    expect(profile.intro[2]).not.toMatch(/build AI agents|production/i);
+  });
+
+  it("says specifically what he does", () => {
+    expect(profile.about.length).toBeGreaterThanOrEqual(2);
+    const about = profile.about.join(" ");
+    for (const fact of ["66degrees", "Google ADK", "ServiceNow", "Genesys", "healthcare", "six"]) {
+      expect(about, fact).toContain(fact);
+    }
   });
 
   it("leaves caveats and misses to the READMEs", () => {

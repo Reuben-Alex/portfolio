@@ -64,7 +64,7 @@ export function Hero({ profile }: { profile: typeof Profile }) {
         <p className="relative mt-7 text-xs uppercase tracking-[0.45em] text-mute">{title}</p>
         <h1
           aria-label={profile.name}
-          className="relative mt-4 min-h-[1.1em] text-[clamp(2.25rem,6vw,4.25rem)] font-semibold leading-[1.1] tracking-tight"
+          className="relative mt-4 min-h-[2.2em] sm:min-h-[1.1em] text-[clamp(2.25rem,6vw,4.25rem)] font-semibold leading-[1.1] tracking-tight"
         >
           <Typewriter phrases={profile.intro} />
         </h1>

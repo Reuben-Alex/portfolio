@@ -8,33 +8,15 @@ const eyebrow = "text-xs uppercase tracking-[0.35em] text-mute";
 const h2 = "mt-4 text-3xl font-semibold tracking-tight sm:text-4xl";
 const chip = "label rounded border border-line px-2 py-0.5 text-mute";
 
-/** Who he is, in a paragraph, with the headline results beside it. */
+/** What he does, specifically: the job, the engagements, and how each side project shows its work. */
 export function About({ profile }: { profile: typeof Profile }) {
-  const { proofs } = profile;
   return (
     <section id="about" className={section}>
-      <div className={`${wrap} grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]`}>
+      <div className={`${wrap} grid gap-x-16 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)]`}>
         <div>
           <p className={eyebrow}>About</p>
-          <h2 className={h2}>Agents that run in production.</h2>
-        </div>
-        <div>
-          <p className="text-lg leading-relaxed text-ink/85">{profile.about}</p>
-          <p className="mt-5 text-lg leading-relaxed text-ink/85">
-            {profile.thesis.replace(/\.$/, "")}: through{" "}
-            {proofs.map((proof, i) => (
-              <span key={proof.text}>
-                <a
-                  href={`#span-${proof.spanId}`}
-                  className="text-ink underline decoration-signal underline-offset-4 transition-colors hover:text-signal"
-                >
-                  {proof.text}
-                </a>
-                {i < proofs.length - 2 ? ", " : i === proofs.length - 2 ? ", or " : "."}
-              </span>
-            ))}
-          </p>
-          <dl className="mt-10 grid grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-4">
+          <h2 className={h2}>Forward-deployed, from discovery to production.</h2>
+          <dl className="mt-10 grid grid-cols-2 gap-x-8 gap-y-8">
             {profile.metrics.map((m) => (
               <div key={m.label}>
                 <dt className="text-2xl font-semibold tracking-tight sm:text-3xl">{m.value}</dt>
@@ -42,6 +24,27 @@ export function About({ profile }: { profile: typeof Profile }) {
               </div>
             ))}
           </dl>
+        </div>
+        <div>
+          {profile.about.map((paragraph) => (
+            <p key={paragraph} className="mb-5 text-lg leading-relaxed text-ink/85">
+              {paragraph}
+            </p>
+          ))}
+          <p className="mt-10 text-lg font-semibold">{profile.thesis}</p>
+          <ul className="mt-4 border-t border-line">
+            {profile.proofs.map((proof) => (
+              <li key={proof.spanId} className="border-b border-line py-3 leading-relaxed text-ink/80">
+                <a
+                  href={`#span-${proof.spanId}`}
+                  className="font-semibold text-ink underline decoration-signal underline-offset-4 transition-colors hover:text-signal"
+                >
+                  {proof.name}
+                </a>{" "}
+                {proof.text}.
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
