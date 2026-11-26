@@ -24,7 +24,11 @@ describe("server-rendered page", () => {
     }
     // No figures, pictures or long copy compete with the name.
     expect(hero.textContent).not.toMatch(/\d+%|\$\d/);
-    expect(hero.querySelectorAll("img, dl")).toHaveLength(0);
+    expect(hero.querySelectorAll("dl")).toHaveLength(0);
+    // One picture: his portrait.
+    const pictures = hero.querySelectorAll("img");
+    expect(pictures).toHaveLength(1);
+    expect(pictures[0]).toHaveAttribute("alt", profile.name);
     // The rings behind the name are decoration only.
     const rings = hero.querySelector("[data-rings]")!;
     expect(rings).toHaveAttribute("aria-hidden", "true");

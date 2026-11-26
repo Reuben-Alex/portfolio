@@ -49,6 +49,17 @@ body {
   outline-offset: 2px;
 }
 
+/* ---------- Hero ---------- */
+
+.caret {
+  animation: caret 1s steps(2) infinite;
+}
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+
 /* ---------- Detail ---------- */
 
 .pipeline-step {
@@ -71,7 +82,8 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pipeline-step {
+  .pipeline-step,
+  .caret {
     animation: none !important;
   }
 }

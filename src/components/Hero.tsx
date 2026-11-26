@@ -1,3 +1,4 @@
+import { Typewriter } from "@/components/Typewriter";
 import type { profile as Profile } from "@/data/trace";
 
 const NAV = [
@@ -8,12 +9,13 @@ const NAV = [
   ["Stack", "#stack"],
 ] as const;
 
-/** Ring diameters, as a share of the smaller viewport side. The last one runs off screen. */
-const RINGS = [26, 39, 52, 65, 104];
+/** Ring diameters in pixels. These ripple outward; the accent ring between them only breathes. */
+const RIPPLES = [200, 300, 500, 800];
 
 const quiet = "text-mute transition-colors hover:text-ink";
+const centred = (size: string) => ({ width: size, height: size, left: `calc(${size} / -2)`, top: `calc(${size} / -2)` });
 
-/** The first screen: name, role, one line, and the way in. Nothing else competes with it. */
+/** The first screen: portrait, role, a line that types itself, and the way in. */
 export function Hero({ profile }: { profile: typeof Profile }) {
   const [title] = profile.role.split(" at ");
   return (
@@ -35,24 +37,39 @@ export function Hero({ profile }: { profile: typeof Profile }) {
         </a>
       </div>
 
-      <div className="relative flex flex-1 flex-col items-center justify-center px-5 pb-24 text-center">
-        {/* Concentric rings centred on the name. */}
-        <div data-rings aria-hidden="true" className="pointer-events-none absolute left-1/2 top-[calc(50%-3rem)]">
-          {RINGS.map((size) => (
+      <div className="relative flex flex-1 flex-col items-center justify-center px-5 pb-20 text-center">
+        {/* Rings centred on the portrait, rippling outward like a signal. */}
+        <div data-rings aria-hidden="true" className="pointer-events-none absolute left-1/2 top-[calc(50%-5.5rem)]">
+          {RIPPLES.map((size) => (
             <span
               key={size}
-              className="absolute rounded-full border border-line"
-              style={{ width: `${size}vmin`, height: `${size}vmin`, left: `${-size / 2}vmin`, top: `${-size / 2}vmin` }}
+              className="absolute animate-ping rounded-full border border-mute opacity-30 motion-reduce:animate-none"
+              style={centred(`${size}px`)}
             />
           ))}
+          <span
+            className="absolute animate-pulse rounded-full border border-signal opacity-20 motion-reduce:animate-none"
+            style={centred("min(650px, 130vw)")}
+          />
         </div>
 
-        <p className="relative text-xs uppercase tracking-[0.45em] text-mute">{title}</p>
-        <h1 className="relative mt-5 text-[clamp(2.75rem,6.5vw,5rem)] font-semibold leading-none tracking-tight">
-          {profile.name}
+        {/* eslint-disable-next-line @next/next/no-img-element -- a small local file, already sized */}
+        <img
+          src="/portrait.jpg"
+          alt={profile.name}
+          width={128}
+          height={128}
+          className="relative h-32 w-32 rounded-full object-cover grayscale transition duration-500 hover:grayscale-0"
+        />
+        <p className="relative mt-7 text-xs uppercase tracking-[0.45em] text-mute">{title}</p>
+        <h1
+          aria-label={profile.name}
+          className="relative mt-4 min-h-[1.1em] text-[clamp(2.25rem,6vw,4.25rem)] font-semibold leading-[1.1] tracking-tight"
+        >
+          <Typewriter phrases={profile.intro} />
         </h1>
-        <p className="relative mt-5 max-w-xl text-lg text-mute">{profile.tagline}</p>
-        <nav aria-label="Sections" className="label relative mt-9 flex flex-wrap justify-center gap-x-7 gap-y-3">
+        <p className="relative mt-4 max-w-xl text-lg text-mute">{profile.tagline}</p>
+        <nav aria-label="Sections" className="label relative mt-8 flex flex-wrap justify-center gap-x-7 gap-y-3">
           {NAV.map(([name, href]) => (
             <a key={href} href={href} className={quiet}>
               {name}

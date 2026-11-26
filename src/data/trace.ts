@@ -47,6 +47,8 @@ export const profile = {
   role: "Associate AI/ML Engineer at 66degrees",
   location: "Bengaluru, India",
   tagline: "I build AI agents that run inside real enterprise systems.",
+  /** Short lines the first screen types out, one after another. */
+  intro: ["Hi, I'm Reuben Alex", "I build AI agents", "I ship them to production"],
   /** The side-project thesis, from the GitHub profile. */
   thesis: "On the side I build agents that have to show their work.",
   proofs: [
