@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { archive, career, evals, profile, results, stack, type Span } from "@/data/trace";
+import { career, evals, profile, results, stack, type Span } from "@/data/trace";
 
 function walk(span: Span): Span[] {
   return [span, ...(span.children ?? []).flatMap(walk)];
@@ -7,6 +7,7 @@ function walk(span: Span): Span[] {
 const all = walk(career);
 const byId = (id: string) => all.find((s) => s.id === id)!;
 const selectable = all.filter((s) => s.kind !== "group");
+const projects = all.filter((s) => s.kind === "project");
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 describe("trace data", () => {
@@ -24,20 +25,37 @@ describe("trace data", () => {
       "side_projects",
       "clintrace",
       "re_entry",
-      "keyring",
       "revenant",
-      "trellis",
       "tough_crowd",
       "adk_upgrade_check",
     ]);
     expect(new Set(all.map((s) => s.id)).size).toBe(all.length);
   });
 
-  it("gives every selectable span a result, a description and a panel", () => {
+  it("features exactly the five chosen projects", () => {
+    expect(projects.map((s) => s.title)).toEqual([
+      "ClinTrace",
+      "Re-entry",
+      "Revenant",
+      "Tough Crowd",
+      "adk-upgrade-check",
+    ]);
+    const text = JSON.stringify({ career, results, stack, profile }).toLowerCase();
+    for (const dropped of ["keyring", "trellis", "tft", "notebook"]) expect(text).not.toContain(dropped);
+  });
+
+  it("gives every selectable span a result and a description", () => {
     for (const s of selectable) {
       expect(s.summary?.trim(), s.id).toBeTruthy();
       expect(s.description?.trim(), s.id).toBeTruthy();
-      expect(s.panel, s.id).toBeDefined();
+    }
+  });
+
+  it("gives every project something to look at, and work nothing", () => {
+    for (const s of projects) expect(s.image ?? s.video, s.id).toBeDefined();
+    for (const s of selectable.filter((s) => s.kind !== "project")) {
+      expect(s.image, s.id).toBeUndefined();
+      expect(s.video, s.id).toBeUndefined();
     }
   });
 
@@ -58,40 +76,30 @@ describe("trace data", () => {
     }
   });
 
-  it("orders side projects by start date", () => {
-    const starts = byId("side_projects").children!.map((s) => s.start!);
-    expect([...starts].sort()).toEqual(starts);
-  });
-
   it("uses only https and mailto links, everywhere", () => {
     const hrefs = [
       ...all.flatMap((s) => (s.links ?? []).map((l) => l.href)),
-      ...archive.map((a) => a.href),
       ...evals.flatMap((e) => (e.href ? [e.href] : [])),
     ];
     for (const href of hrefs) expect(href).toMatch(/^(https:\/\/|mailto:)/);
   });
 
-  it("keeps the private repo unlinked", () => {
-    expect(byId("trellis").links ?? []).toHaveLength(0);
-  });
-
-  it("attaches the three project videos", () => {
+  it("attaches the two project videos", () => {
     expect(byId("clintrace").video?.id).toBe("hKs4fqzKKHw");
     expect(byId("re_entry").video?.id).toBe("LTIwdPee_do");
-    expect(byId("keyring").video?.id).toBe("4wwa72Qe9cY");
-    expect(all.filter((s) => s.video)).toHaveLength(3);
+    expect(all.filter((s) => s.video)).toHaveLength(2);
   });
 
-  it("publishes the misses alongside the wins", () => {
+  it("publishes the misses alongside the wins, for featured projects only", () => {
     expect(results.some((r) => r.verdict === "miss")).toBe(true);
     expect(results.some((r) => r.verdict === "pass")).toBe(true);
-    for (const r of results) expect(byId(r.spanId), r.spanId).toBeDefined();
+    for (const r of results) expect(byId(r.spanId)?.kind, r.spanId).toBe("project");
+    for (const p of profile.proofs) expect(byId(p.spanId)?.kind, p.spanId).toBe("project");
   });
 
   it("has contact details and nothing excluded", () => {
     expect(profile.email).toBe("reubenalexa@gmail.com");
-    const text = JSON.stringify({ career, evals, profile, archive, stack, results }).toLowerCase();
+    const text = JSON.stringify({ career, evals, profile, stack, results }).toLowerCase();
     expect(text).not.toContain("résumé");
     expect(text).not.toContain("resume");
     expect(text).not.toContain("university");

@@ -10,17 +10,17 @@ interface Props {
 }
 
 const NAV = [
-  ["Trace", "#trace"],
+  ["Projects", "#projects"],
+  ["Experience", "#experience"],
   ["Results", "#results"],
   ["Stack", "#stack"],
-  ["Archive", "#archive"],
   ["Contact", "#contact"],
 ] as const;
 
 /** The opening screen: the name at full width over the trace drawn as quiet flowing lines. */
 export function Hero({ profile, spanCount, duration, firstYear, lastYear }: Props) {
   return (
-    <header className="flex min-h-[100svh] flex-col">
+    <header className="flex min-h-[86svh] flex-col">
       <div className="label flex items-center justify-between gap-4 border-b border-line px-4 py-3 text-mute sm:px-6">
         <span className="flex min-w-0 items-center gap-2">
           <span className="h-2 w-2 shrink-0 rounded-full bg-signal" aria-hidden />
@@ -63,8 +63,8 @@ export function Hero({ profile, spanCount, duration, firstYear, lastYear }: Prop
         <p className="max-w-[22ch] text-xl font-medium leading-[1.12] sm:text-[clamp(1.2rem,1.8vw,1.8rem)]">
           {profile.tagline}
         </p>
-        <a href="#trace" className="label hidden text-mute transition-colors hover:text-ink sm:block">
-          ↓ walk the trace
+        <a href="#projects" className="label hidden text-mute transition-colors hover:text-ink sm:block">
+          ↓ see the projects
         </a>
         <p className="text-xl font-medium leading-[1.12] text-mute sm:max-w-[22ch] sm:justify-self-end sm:text-right sm:text-[clamp(1.2rem,1.8vw,1.8rem)]">
           {profile.role}. {profile.location}.

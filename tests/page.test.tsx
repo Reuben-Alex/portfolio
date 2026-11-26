@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { renderToStaticMarkup } from "react-dom/server";
 import Home from "@/app/page";
-import { archive, career, evals, profile, results, stack } from "@/data/trace";
+import { career, evals, profile, results, stack } from "@/data/trace";
 import { siteMetadata } from "@/lib/site";
 import { dateRange, flatten } from "@/lib/trace";
 
@@ -10,6 +10,7 @@ const html = renderToStaticMarkup(<Home />);
 const doc = document.createElement("div");
 doc.innerHTML = html;
 const text = (doc.textContent ?? "").replace(/\s+/g, " ");
+const spans = flatten(career).map((f) => f.span);
 
 describe("server-rendered page", () => {
   it("opens with who he is and what he does", () => {
@@ -19,18 +20,26 @@ describe("server-rendered page", () => {
     for (const p of profile.proofs) expect(text).toContain(p.text);
   });
 
-  it("contains every span, group headings included", () => {
-    for (const { span } of flatten(career)) {
-      expect(text).toContain(span.id);
-      if (span.summary) expect(text).toContain(span.summary);
+  it("contains every span's result and description", () => {
+    for (const span of spans.filter((s) => s.kind !== "group")) {
+      expect(text, span.id).toContain(span.summary!);
+      expect(text, span.id).toContain(span.description!);
     }
   });
 
-  it("contains the results, the certifications, the stack and the archive", () => {
+  it("shows work history as text, with no pictures or video", () => {
+    const experience = doc.querySelector("#experience")!;
+    expect(experience).not.toBeNull();
+    for (const span of spans.filter((s) => s.kind === "role" || s.kind === "engagement")) {
+      expect(experience.textContent, span.id).toContain(span.summary!);
+    }
+    expect(experience.querySelectorAll("img, iframe, video, button")).toHaveLength(0);
+  });
+
+  it("contains the results, the certifications and the stack", () => {
     for (const r of results) expect(text).toContain(r.claim);
     for (const e of evals) expect(text).toContain(e.name);
     for (const g of stack) for (const item of g.items) expect(text).toContain(item);
-    for (const a of archive) expect(text).toContain(a.name);
   });
 
   it("links to every way of reaching him", () => {
@@ -49,6 +58,8 @@ describe("server-rendered page", () => {
   it("leaves out what was excluded", () => {
     expect(text.toLowerCase()).not.toContain("university");
     expect(text.toLowerCase()).not.toContain("résumé");
+    expect(text.toLowerCase()).not.toContain("keyring");
+    expect(text.toLowerCase()).not.toContain("trellis");
   });
 });
 

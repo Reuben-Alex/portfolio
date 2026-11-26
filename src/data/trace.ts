@@ -9,12 +9,6 @@ export interface Link {
   href: string;
 }
 
-/** How a span looks as a screen in the gallery. */
-export type Panel =
-  | { type: "metric"; big: string; caption: string; tone: "signal" | "bone" | "ink" }
-  | { type: "image"; srcs: string[]; alt: string }
-  | { type: "terminal"; lines: string[] };
-
 export interface Span {
   id: string;
   title: string;
@@ -34,7 +28,8 @@ export interface Span {
   caveat?: string;
   /** A YouTube video shown in the span's detail. */
   video?: { id: string; title: string };
-  panel?: Panel;
+  /** A screenshot of the work. Projects only: client work has nothing that can be shown. */
+  image?: { srcs: string[]; alt: string };
   children?: Span[];
 }
 
@@ -56,10 +51,6 @@ export interface Result {
 const GH = "https://github.com/Reuben-Alex";
 const RAW = "https://raw.githubusercontent.com/Reuben-Alex";
 const DEVPOST_IMG = "https://d112y698adiu2z.cloudfront.net/photos/production/software_photos";
-const yt = (id: string) => [
-  `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`,
-  `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
-];
 
 export const profile = {
   name: "Reuben Alex",
@@ -103,7 +94,6 @@ export const career: Span = {
       start: "2023-01-01",
       end: "2024-09-01",
       description: "Internship Trainee at Mu Sigma.",
-      panel: { type: "metric", big: "1y 8m", caption: "Internship Trainee, Mu Sigma", tone: "ink" },
     },
     {
       id: "66degrees",
@@ -121,7 +111,6 @@ export const career: Span = {
             "Built a computer vision pipeline on Meta's SAM2 that segments antennas, RRUs, cabling and mounts from tower site imagery, and maps how much tower space is in use so equipment can be planned better.",
           metric: "30% better tower space utilisation",
           stack: ["SAM2", "Computer vision", "Python"],
-          panel: { type: "metric", big: "+30%", caption: "tower space utilisation, with SAM2", tone: "bone" },
         },
         {
           id: "associate_engineer",
@@ -134,12 +123,6 @@ export const career: Span = {
             "I design and deploy multi-agent systems on Google ADK, Vertex AI and Gemini Enterprise for enterprise clients, and work directly with client teams on requirements, demos and rollout. Four of the six engagements are shown here. 66degrees is a Google Cloud AI Partner of the Year.",
           metric: "6 client engagements",
           stack: ["Google ADK", "Vertex AI", "Gemini Enterprise", "RAG", "NL-to-SQL", "OCR", "BigQuery", "Python"],
-          panel: {
-            type: "metric",
-            big: "6",
-            caption: "client engagements, from discovery to production",
-            tone: "signal",
-          },
           children: [
             {
               id: "it_hr_multi_agent",
@@ -150,7 +133,6 @@ export const career: Span = {
                 "A multi-agent system on Google ADK, integrated with ServiceNow and SAP SuccessFactors, so employees can raise IT tickets and ask HR benefits questions in one conversation.",
               metric: "80% less manual ticket closure time",
               stack: ["Google ADK", "ServiceNow", "SAP SuccessFactors"],
-              panel: { type: "metric", big: "−80%", caption: "manual IT ticket closure time", tone: "ink" },
             },
             {
               id: "lease_agent",
@@ -161,7 +143,6 @@ export const career: Span = {
                 "A unified agent on Gemini Enterprise for a manufacturing client. It flags upcoming lease expirations so the client avoids premium re-leasing costs, and uses purchase order data to inform sale pricing.",
               metric: "Close to $600,000 saved",
               stack: ["Gemini Enterprise"],
-              panel: { type: "metric", big: "~$600K", caption: "saved, with 800+ leases tracked", tone: "bone" },
             },
             {
               id: "contact_centre_dashboard",
@@ -172,7 +153,6 @@ export const career: Span = {
                 "A Contact Centre Intelligence dashboard embedded in Genesys that gives support agents real-time predictive insights and KPIs.",
               metric: "45% lower handle time",
               stack: ["Genesys", "Predictive insights"],
-              panel: { type: "metric", big: "−45%", caption: "handle time, for 1000+ agents", tone: "signal" },
             },
             {
               id: "healthcare_voice_bot",
@@ -183,7 +163,6 @@ export const career: Span = {
                 "A proof-of-value voice bot on Dialogflow CX for a healthcare company. It handles inbound patient calls and answers questions about payment statements and refunds.",
               metric: "30+ call intents",
               stack: ["Dialogflow CX"],
-              panel: { type: "metric", big: "30+", caption: "call intents, healthcare voice bot", tone: "ink" },
             },
           ],
         },
@@ -208,8 +187,7 @@ export const career: Span = {
           stack: ["Google ADK", "Vertex AI Agent Engine", "Gemini", "Arize Phoenix", "Cloud Run", "BigQuery"],
           pipeline: ["parse", "assess", "route", "feedback", "audit"],
           video: { id: "hKs4fqzKKHw", title: "ClinTrace hackathon video" },
-          panel: {
-            type: "image",
+          image: {
             srcs: [`${DEVPOST_IMG}/004/744/276/datas/original.png`],
             alt: "ClinTrace triage audit report: mission checklist and recommended actions",
           },
@@ -233,8 +211,7 @@ export const career: Span = {
           caveat:
             "The misses are published: two wins needed a hand-written fallback and six targets had no working exploit in the benchmark pass. All 13 control contracts correctly came back clean.",
           video: { id: "LTIwdPee_do", title: "Re-entry hackathon video" },
-          panel: {
-            type: "image",
+          image: {
             srcs: [`${DEVPOST_IMG}/005/719/423/datas/original.png`],
             alt: "Re-entry: find, prove, fix, verify, shown across the demo",
           },
@@ -243,22 +220,6 @@ export const career: Span = {
             { label: "Live demo", href: "https://re-entry-258166629293.us-central1.run.app/" },
             { label: "Devpost", href: "https://devpost.com/software/re-entry-h7ba93" },
           ],
-        },
-        {
-          id: "keyring",
-          title: "KeyRing",
-          kind: "project",
-          summary: "A 60-second, scoped key for every agent task",
-          start: "2026-10-27",
-          end: "2026-10-27",
-          description:
-            "Agents often hold long-lived, broadly scoped credentials, so one prompt injection has the reach of the whole credential. KeyRing mints 60-second scoped tokens from YAML-declared policies, and logs every mint, verify, revoke and denial to a tamper-evident audit log. Because one YAML line can widen hundreds of agents' access, every scope-widening merge is blocked until it is proven safe. Built solo on GitLab Duo flows.",
-          metric: "60-second scoped credentials",
-          stack: ["GitLab Duo flows", "CI/CD", "YAML policies"],
-          pipeline: ["mint", "use", "review", "drill"],
-          video: { id: "4wwa72Qe9cY", title: "KeyRing hackathon video" },
-          panel: { type: "image", srcs: yt("4wwa72Qe9cY"), alt: "KeyRing demo video still" },
-          links: [{ label: "Devpost", href: "https://devpost.com/software/keyring-x3h8r9" }],
         },
         {
           id: "revenant",
@@ -274,40 +235,11 @@ export const career: Span = {
           status: "Kiroween 2026 entry",
           caveat:
             "Each spring is tested against a chance baseline. 2025 cleared it by a thin margin that depends on how cloud is handled, and spring 2026 showed nothing. The app says so.",
-          panel: {
-            type: "image",
+          image: {
             srcs: [`${RAW}/Revenant/main/docs/img/rising.jpg`],
             alt: "The graveyard at night: grave G-10 rises 16 days after its snow left",
           },
           links: [{ label: "GitHub", href: `${GH}/Revenant` }],
-        },
-        {
-          id: "trellis",
-          title: "Trellis",
-          kind: "project",
-          summary: "Statement of Work to a deployable Google Cloud repo",
-          start: "2026-11-10",
-          end: "2026-11-16",
-          description:
-            "An interactive CLI that reads a client Statement of Work, works out which building blocks it implies, interviews you about the gaps and flags what will not work for that client. It then generates a client repo from reusable, official assets, and merges later documents in without discarding the team's changes.",
-          metric: "254 passing tests",
-          stack: ["Python", "Gemini", "Terraform", "Google Cloud"],
-          pipeline: ["ingest", "assess", "scaffold", "update"],
-          status: "alpha · private repo",
-          panel: {
-            type: "terminal",
-            lines: [
-              'trellis> /ingest "SOW v3.pdf"',
-              "R-002  search documents in SharePoint Online",
-              "R-003  all data must remain in the EU",
-              "",
-              "trellis> /assess",
-              "! blocker  m365-ingestion-needs-entra-wif",
-              "",
-              "trellis> /scaffold ./acme-assistant",
-              "✓ branches: main, trellis/baseline",
-            ],
-          },
         },
         {
           id: "tough_crowd",
@@ -324,10 +256,9 @@ export const career: Span = {
           status: "early",
           caveat:
             "Does it work? Not yet, on the evidence so far. The two blind comparisons split, the win does not count as transfer, and no judge has yet said a film reaches the bar.",
-          panel: {
-            type: "image",
-            srcs: [`${RAW}/tough-crowd/main/docs/assets/frame-sheet.jpg`],
-            alt: "Frame sheet from a 15-second product film directed by a coding agent",
+          image: {
+            srcs: [`${RAW}/tough-crowd/main/docs/assets/demo.gif`],
+            alt: "A 15-second product film directed by a coding agent",
           },
           links: [{ label: "GitHub", href: `${GH}/tough-crowd` }],
         },
@@ -344,8 +275,7 @@ export const career: Span = {
           stack: ["Python", "LibCST", "Static analysis", "SARIF", "GitHub Actions"],
           pipeline: ["detect version", "run rules", "report", "fix"],
           status: "now building · v0.2.1 on PyPI",
-          panel: {
-            type: "image",
+          image: {
             srcs: [`${RAW}/adk-upgrade-check/main/docs/social-preview.png`],
             alt: "adk-upgrade-check reporting breaking changes in a demo ADK project",
           },
@@ -419,23 +349,10 @@ export const evals: Eval[] = [
 
 /** What the work above is built with, grouped the way a trace groups attributes. */
 export const stack: { name: string; items: string[] }[] = [
-  { name: "agents", items: ["Google ADK", "Vertex AI Agent Engine", "Gemini Enterprise", "LangChain", "MCP", "Claude Code plugins", "GitLab Duo flows"] },
+  { name: "agents", items: ["Google ADK", "Vertex AI Agent Engine", "Gemini Enterprise", "LangChain", "MCP", "Claude Code plugins"] },
   { name: "genai", items: ["Gemini", "RAG", "NL-to-SQL", "OCR", "Dialogflow CX", "NVIDIA Nemotron"] },
   { name: "evals_and_tracing", items: ["Arize Phoenix", "OpenTelemetry", "LLM-as-judge", "Blind panels", "Chance baselines", "Static analysis"] },
-  { name: "vision_and_data", items: ["SAM2", "BigQuery", "SQL", "NASA FIRMS", "Time-series forecasting"] },
-  { name: "cloud", items: ["Vertex AI", "Cloud Run", "Terraform", "GitHub Actions", "Genesys"] },
+  { name: "vision_and_data", items: ["SAM2", "BigQuery", "SQL", "NASA FIRMS", "VIIRS"] },
+  { name: "cloud", items: ["Vertex AI", "Cloud Run", "GitHub Actions", "Genesys"] },
   { name: "languages", items: ["Python", "TypeScript", "SQL", "Solidity"] },
-];
-
-/** Earlier and smaller work, kept as a plain index. */
-export const archive: { name: string; note: string; year: string; href: string }[] = [
-  {
-    name: "TFT Stock",
-    note: "Temporal Fusion Transformer forecasts and signals for NSE and BSE stocks",
-    year: "2026",
-    href: `${GH}/TFT-stock`,
-  },
-  { name: "Nvidia Stock Prediction", note: "Jupyter notebook", year: "2024", href: `${GH}/Nvidia-Stock-Prediction` },
-  { name: "Bank Customer Classification", note: "Jupyter notebook", year: "2024", href: `${GH}/Bank-Customer-Classification` },
-  { name: "Drug Classification", note: "Jupyter notebook", year: "2024", href: `${GH}/Drug-Classification-model` },
 ];

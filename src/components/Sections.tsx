@@ -1,4 +1,6 @@
-import type { Eval, Result, profile as Profile } from "@/data/trace";
+import { ProjectViewer } from "@/components/ProjectViewer";
+import type { Eval, Result, Span, profile as Profile } from "@/data/trace";
+import { barFor, dateRange, type FlatSpan, type Range } from "@/lib/trace";
 
 const VERDICT: Record<Result["verdict"], { mark: string; className: string }> = {
   pass: { mark: "PASS", className: "bg-ink text-char" },
@@ -14,7 +16,7 @@ const h2 = "mt-4 font-display text-[clamp(2.4rem,6vw,6rem)] uppercase leading-[0
 export function ShowWork({ profile }: { profile: typeof Profile }) {
   const { proofs } = profile;
   return (
-    <section className="px-4 py-20 sm:px-6 sm:py-28">
+    <section className="px-4 py-16 sm:px-6 sm:py-24">
       <div className={wrap}>
         <p className={eyebrow}>
           <span className="text-signal">#</span> thesis
@@ -40,10 +42,103 @@ export function ShowWork({ profile }: { profile: typeof Profile }) {
   );
 }
 
+/** The five projects, opened one at a time. */
+export function Projects({ projects }: { projects: Span[] }) {
+  return (
+    <section id="projects" className="border-t border-line px-4 py-16 sm:px-6 sm:py-24">
+      <div className={wrap}>
+        <p className={`${eyebrow} flex justify-between`}>
+          <span>
+            <span className="text-signal">#</span> side projects · {projects.length} spans
+          </span>
+          <span className="hidden sm:inline">click a project, or use ↑ ↓</span>
+        </p>
+        <div className="mt-6">
+          <ProjectViewer projects={projects} />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+interface ExperienceProps {
+  /** Roles, most recent first, each with its place in the tree. */
+  roles: FlatSpan[];
+  range: Range;
+  now: Date;
+}
+
+/** Work history as text: each role with its dates, and client engagements as child spans. */
+export function Experience({ roles, range, now }: ExperienceProps) {
+  return (
+    <section id="experience" className="border-t border-line bg-surface px-4 py-16 sm:px-6 sm:py-24">
+      <div className={wrap}>
+        <p className={eyebrow}>
+          <span className="text-signal">#</span> work · {roles.length} spans
+        </p>
+        <h2 className={h2}>Experience.</h2>
+        <ol className="mt-10 border-t border-line">
+          {roles.map((item) => {
+            const { span } = item;
+            const bar = barFor(item, range, now);
+            return (
+              <li
+                key={span.id}
+                className="grid gap-x-10 gap-y-3 border-b border-line py-8 lg:grid-cols-[minmax(0,16rem)_minmax(0,1fr)]"
+              >
+                <div>
+                  <p className="label text-mute">{dateRange(span)}</p>
+                  {/* Where this role sits on the whole timeline. */}
+                  {bar && (
+                    <div className="relative mt-3 hidden h-1 rounded-full bg-line lg:block" aria-hidden>
+                      <span
+                        className="absolute inset-y-0 rounded-full bg-signal"
+                        style={{ left: `${bar.leftPct}%`, width: `${bar.widthPct}%` }}
+                      />
+                    </div>
+                  )}
+                </div>
+                <div className="min-w-0">
+                  <h3 className="text-2xl font-semibold leading-tight">{span.title}</h3>
+                  <p className="mt-1 font-medium text-signal">{span.summary}</p>
+                  <p className="mt-3 max-w-3xl leading-relaxed text-ink/80">{span.description}</p>
+
+                  {span.children && (
+                    <ul className="mt-5 max-w-3xl border-l border-line">
+                      {span.children.map((child) => (
+                        <li key={child.id} className="relative py-3 pl-6">
+                          <span className="absolute left-0 top-[1.45rem] h-px w-4 bg-line" aria-hidden />
+                          <p className="font-mono text-xs text-mute">{child.id}</p>
+                          <p className="mt-0.5 font-semibold">{child.summary}</p>
+                          <p className="mt-1 text-sm leading-relaxed text-ink/70">{child.description}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  {span.stack && (
+                    <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Stack">
+                      {span.stack.map((s) => (
+                        <li key={s} className="label rounded border border-line px-2 py-0.5 text-mute">
+                          {s}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+      </div>
+    </section>
+  );
+}
+
 /** Outcomes as the projects report them, misses included, then the certifications. */
 export function Results({ results, evals }: { results: Result[]; evals: Eval[] }) {
   return (
-    <section id="results" className="border-y border-line bg-surface px-4 py-20 sm:px-6 sm:py-28">
+    <section id="results" className="border-t border-line px-4 py-16 sm:px-6 sm:py-24">
       <div className={wrap}>
         <p className={eyebrow}>
           <span className="text-signal">#</span> results
@@ -59,7 +154,7 @@ export function Results({ results, evals }: { results: Result[]; evals: Eval[] }
             <li key={r.name} className="border-b border-line">
               <a
                 href={`#span-${r.spanId}`}
-                className="grid gap-x-6 gap-y-1 py-4 transition-colors hover:bg-raised sm:grid-cols-[5.5rem_minmax(0,17rem)_1fr_auto] sm:items-baseline sm:px-3"
+                className="grid gap-x-6 gap-y-1 py-4 transition-colors hover:bg-surface sm:grid-cols-[5.5rem_minmax(0,17rem)_1fr_auto] sm:items-baseline sm:px-3"
               >
                 <span className={`label w-fit rounded px-2 py-0.5 ${VERDICT[r.verdict].className}`}>
                   {VERDICT[r.verdict].mark}
@@ -115,7 +210,7 @@ export function Results({ results, evals }: { results: Result[]; evals: Eval[] }
 /** What the work is built with, laid out like a span's attributes. */
 export function Stack({ stack }: { stack: { name: string; items: string[] }[] }) {
   return (
-    <section id="stack" className="px-4 py-20 sm:px-6 sm:py-28">
+    <section id="stack" className="border-t border-line bg-surface px-4 py-16 sm:px-6 sm:py-24">
       <div className={wrap}>
         <p className={eyebrow}>
           <span className="text-signal">#</span> attributes
@@ -141,42 +236,6 @@ export function Stack({ stack }: { stack: { name: string; items: string[] }[] })
             </div>
           ))}
         </dl>
-      </div>
-    </section>
-  );
-}
-
-/** Earlier and smaller work, as a plain index. */
-export function Archive({ archive }: { archive: { name: string; note: string; year: string; href: string }[] }) {
-  return (
-    <section id="archive" className="border-t border-line bg-surface px-4 py-20 sm:px-6 sm:py-28">
-      <div className={wrap}>
-        <p className={`${eyebrow} flex justify-between`}>
-          <span>
-            <span className="text-signal">#</span> archive · earlier spans
-          </span>
-          <span>{archive.length} entries</span>
-        </p>
-        <ul className="mt-6 border-t border-line">
-          {archive.map((entry, i) => (
-            <li key={entry.name} className="border-b border-line">
-              <a
-                href={entry.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group grid items-baseline gap-x-5 gap-y-1 py-4 transition-colors hover:bg-raised sm:grid-cols-[4ch_1fr_auto] sm:px-3"
-              >
-                <span className="label text-mute">{String(i + 1).padStart(2, "0")}</span>
-                <span className="font-display text-[clamp(1.6rem,3.6vw,3.6rem)] uppercase leading-none transition-colors group-hover:text-signal">
-                  {entry.name}
-                </span>
-                <span className="text-mute sm:text-right">
-                  {entry.note} · {entry.year} <span aria-hidden>↗</span>
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );
