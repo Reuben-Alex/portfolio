@@ -35,6 +35,14 @@ describe("stack logos", () => {
 });
 
 describe("certification badges", () => {
+  it("lists the Claude developer certification, verified on Credly", () => {
+    const cert = evals.find((e) => e.name === "Claude Certified Developer - Foundations")!;
+    expect(cert).toBeDefined();
+    expect(cert.issuer).toBe("Anthropic");
+    expect(cert.href).toBe("https://www.credly.com/badges/73f46b30-1aba-46d6-9a8a-3a9c1cf7f84d");
+    expect(evals).toHaveLength(9);
+  });
+
   it("has a badge image for every certification verified on Credly", () => {
     for (const e of evals.filter((e) => e.href)) {
       expect(e.badge, e.name).toMatch(/^https:\/\/images\.credly\.com\//);
