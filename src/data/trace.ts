@@ -318,7 +318,7 @@ export const evals: Eval[] = [
 /** What the work above is built with, grouped the way a trace groups attributes. */
 export const stack: { name: string; items: string[] }[] = [
   { name: "Agents", items: ["Google ADK", "Vertex AI Agent Engine", "Gemini Enterprise", "LangChain", "MCP", "Claude Code plugins"] },
-  { name: "Generative AI", items: ["Gemini", "RAG", "NL-to-SQL", "OCR", "Dialogflow CX", "NVIDIA Nemotron"] },
+  { name: "Generative AI", items: ["Gemini", "Claude API", "RAG", "NL-to-SQL", "OCR", "Dialogflow CX", "NVIDIA Nemotron"] },
   { name: "Evals and tracing", items: ["Arize Phoenix", "OpenTelemetry", "LLM-as-judge", "Blind panels", "Chance baselines", "Static analysis"] },
   { name: "Vision and data", items: ["SAM2", "BigQuery", "SQL", "NASA FIRMS", "VIIRS"] },
   { name: "Cloud", items: ["Vertex AI", "Cloud Run", "GitHub Actions", "Genesys"] },

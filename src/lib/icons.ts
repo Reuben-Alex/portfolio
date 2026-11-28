@@ -30,6 +30,7 @@ export const STACK_ICONS: Record<string, SimpleIcon> = {
   MCP: siModelcontextprotocol,
   "Claude Code plugins": siClaude,
   Gemini: siGooglegemini,
+  "Claude API": siClaude,
   "Dialogflow CX": siDialogflow,
   "NVIDIA Nemotron": siNvidia,
   OpenTelemetry: siOpentelemetry,

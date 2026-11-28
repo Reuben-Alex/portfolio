@@ -18,6 +18,12 @@ describe("stack logos", () => {
     }
   });
 
+  it("lists the Claude API beside Gemini, with the Claude logo", () => {
+    const genai = stack.find((g) => g.name === "Generative AI")!;
+    expect(genai.items.slice(0, 2)).toEqual(["Gemini", "Claude API"]);
+    expect(iconFor("Claude API")?.title).toBe("Claude");
+  });
+
   it("maps only items that are actually in the stack", () => {
     for (const name of Object.keys(STACK_ICONS)) expect(items, name).toContain(name);
   });
