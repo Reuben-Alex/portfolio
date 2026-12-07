@@ -305,6 +305,7 @@ const CREDLY = "https://www.credly.com/badges";
 const BADGE = "https://images.credly.com/size/110x110/images";
 export const evals: Eval[] = [
   { name: "Professional Machine Learning Engineer", issuer: "Google Cloud", href: `${CREDLY}/50b48f39-d11d-4cdf-a907-ebb38c4df6eb`, badge: `${BADGE}/05e71e7e-92a1-4821-8530-4176b2e3c4b4/image.png` },
+  { name: "Claude Certified Developer - Professional", issuer: "Anthropic", href: `${CREDLY}/fab3e426-54e7-4560-9617-dc0fabd3ef84`, badge: `${BADGE}/85a28eb6-654c-4b2a-8940-e4b2ce807ff8/blob` },
   { name: "Claude Certified Developer - Foundations", issuer: "Anthropic", href: `${CREDLY}/73f46b30-1aba-46d6-9a8a-3a9c1cf7f84d`, badge: `${BADGE}/f101c6ac-8a2d-4220-b381-70e3e6c364e3/blob` },
   { name: "Generative AI Leader", issuer: "Google Cloud", href: `${CREDLY}/9524e71a-3eb0-45bb-94fe-4d5b0f2380b4`, badge: `${BADGE}/ec23e41a-0f32-4a98-9c00-28925621b281/blob` },
   { name: "Gemini Enterprise Forward Deployed Engineer", issuer: "Google Cloud", href: `${CREDLY}/f758dcfc-3962-4990-86f0-9a2ee2c824e4`, badge: `${BADGE}/6cd4257b-08f6-4d82-9f62-150796775d9e/blob` },

@@ -46,7 +46,16 @@ describe("certification badges", () => {
     expect(cert).toBeDefined();
     expect(cert.issuer).toBe("Anthropic");
     expect(cert.href).toBe("https://www.credly.com/badges/73f46b30-1aba-46d6-9a8a-3a9c1cf7f84d");
-    expect(evals).toHaveLength(9);
+    expect(evals).toHaveLength(10);
+  });
+
+  it("lists the Claude developer Professional certification first among the Claude ones", () => {
+    const names = evals.map((e) => e.name);
+    const pro = evals.find((e) => e.name === "Claude Certified Developer - Professional")!;
+    expect(pro).toBeDefined();
+    expect(pro.issuer).toBe("Anthropic");
+    expect(pro.href).toBe("https://www.credly.com/badges/fab3e426-54e7-4560-9617-dc0fabd3ef84");
+    expect(names.indexOf(pro.name)).toBe(names.indexOf("Claude Certified Developer - Foundations") - 1);
   });
 
   it("has a badge image for every certification verified on Credly", () => {
